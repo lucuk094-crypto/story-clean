@@ -109,7 +109,7 @@ html.lite .screen.active{animation:none}
 .fgrid b{display:block;font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fgrid b small{margin-left:3px;font-size:12.5px;font-weight:600;color:var(--mut)}
 .fgrid span{display:block;margin-top:3px;font-size:12px;color:var(--mut)}
-.cf-wrap{display:flex;justify-content:center;min-height:65px;border-radius:12px;overflow:hidden}
+.cf-wrap{display:none!important}
 .sk{position:relative;overflow:hidden;background:var(--sf3);border-radius:10px}
 .sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);animation:shim 1.4s infinite}
 @keyframes shim{to{transform:translateX(100%)}}
@@ -759,7 +759,8 @@ let payMode = 'am', swOrder = '', swLabel = '', swPlan = '7', swAvail = true;
 let swPlans = [{ key: '7', days: 7, price: 3000, label: '7 Hari' }, { key: '30', days: 30, price: 15000, label: '1 Bulan' }];
 const SW_ORDER_LS = 'sc_sw_order', SW_PAY_LS = 'sc_sw_pay';
 let tsReady = false, tsLoading = false;
-function loadTurnstile() {
+function loadTurnstile() { return; // DISABLED
+  if (false) {
   if (tsLoading || window.turnstile) return;
   tsLoading = true;
   const s = document.createElement('script');
@@ -767,7 +768,7 @@ function loadTurnstile() {
   s.async = true;
   document.head.appendChild(s);
 }
-function setTs(k, token) { TS[k].token = token || ''; $(TS[k].btn).disabled = !TS[k].token || (k === 'sw' && !swAvail); }
+function setTs(k, token) { TS[k].token = 'disabled'; try{$(TS[k].btn).disabled = (k === 'sw' && !swAvail)}catch(e){} }
 function initTs(k) {
   const t = TS[k];
   if (!tsReady || t.w !== null || !window.turnstile) return;
@@ -813,10 +814,10 @@ function showScreen(id) {
   document.querySelectorAll('.dk').forEach(b => b.classList.toggle('on', b.dataset.k === act));
   window.scrollTo(0, 0); $('wrap').scrollTop = 0;
   if (id !== 'screen-am-pay') payStopTimers();
-  if (id === 'screen-upload') { loadTurnstile(); initTs('up'); }
-  if (id === 'screen-am-email') { loadTurnstile(); initTs('am'); }
-  if (id === 'screen-photo') { loadTurnstile(); initTs('ph'); }
-  if (id === 'screen-sw-plan') { loadTurnstile(); initTs('sw'); swLoadPlans(); }
+  if (id === 'screen-upload') { try{$('btnContinue').disabled=false}catch(e){} }
+  if (id === 'screen-am-email') { try{$('btnAmSend').disabled=false}catch(e){} }
+  if (id === 'screen-photo') { try{$('phGo').disabled=false}catch(e){} }
+  if (id === 'screen-sw-plan') { swLoadPlans(); try{$('btnSwStart').disabled=false}catch(e){} }
   if (id === 'screen-photo-result' && window.phFit) requestAnimationFrame(window.phFit);
 }
 
@@ -1020,7 +1021,7 @@ async function pollJob(job) {
 async function handleContinue() {
   const file = fileInput.files[0];
   if (!file) { triggerToast('Pilih file terlebih dahulu'); return; }
-  if (!TS.up.token) { triggerToast('Selesaikan verifikasi terlebih dahulu'); return; }
+  /* turnstile disabled */
   const token = TS.up.token;
   setLoading('Mengunggah', 'Tetap di halaman ini sampai selesai.');
   $('mbTot').textContent = fmtMB(file.size);
@@ -1116,7 +1117,7 @@ function resetFlow() {
     const file = input.files && input.files[0];
     if (!file) { triggerToast('Pilih foto terlebih dahulu'); return; }
     if (file.size > MAX_MB * 1048576) { triggerToast('Maksimal ' + MAX_MB + ' MB'); return; }
-    if (!TS.ph.token) { triggerToast('Selesaikan verifikasi terlebih dahulu'); return; }
+    /* turnstile disabled */
     const token = TS.ph.token;
 
     setLoading('Mengunggah', 'Tetap di halaman ini sampai selesai.');
@@ -1466,7 +1467,7 @@ function payStopTimers() { clearInterval(payPoll); clearInterval(payTick); payPo
 async function amStart() {
   const email = $('amEmail').value.trim();
   if (!/^\S+@\S+\.\S+$/.test(email)) { triggerToast('Email tidak valid'); return; }
-  if (!TS.am.token) { triggerToast('Selesaikan verifikasi terlebih dahulu'); return; }
+  /* turnstile disabled */
   const tok = TS.am.token;
   setLoading('Memeriksa layanan', 'Tunggu sebentar. Tetap di halaman ini.');
   showScreen('screen-loading');
@@ -1892,7 +1893,7 @@ function swClear() { $('swLink').value = ''; swLinkChk(); }
 
 /* Langkah 1: buat pesanan, langsung tampilkan QRIS */
 async function swStart() {
-  if (!TS.sw.token) { triggerToast('Selesaikan verifikasi terlebih dahulu'); return; }
+  /* turnstile disabled */
   const tok = TS.sw.token;
   setLoading('Menyiapkan pesanan', 'Tunggu sebentar. Tetap di halaman ini.');
   showScreen('screen-loading');
@@ -2004,5 +2005,5 @@ function amReset() {
 }
 amRestore().then(ok => { if (!ok) { try { if (localStorage.getItem(SW_ORDER_LS) || localStorage.getItem(SW_PAY_LS)) swEnter(true); } catch (e) {} } });
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6654ad6bb121f0f',t:'MTc5NjY2NDk4NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6654ad6bb121f0f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
