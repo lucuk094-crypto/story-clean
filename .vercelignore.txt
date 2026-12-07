@@ -1,0 +1,4 @@
+bot-wa
+supabase
+README.md
+api/upload.js
