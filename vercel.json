@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "api/upload.js": { "maxDuration": 30 }
+  },
+  "rewrites": [
+    { "source": "/api/upload", "destination": "/api/upload.js" },
+    { "source": "/(.*)", "destination": "/public/$1" }
+  ]
+}

@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<title>Story Clean</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Story Clean">
+<link rel="manifest" href="/manifest.json">
+<link rel="dns-prefetch" href="https://challenges.cloudflare.com">
+<script>try{var n=navigator;if((n.deviceMemory&&n.deviceMemory<=4)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4))document.documentElement.classList.add('lite')}catch(e){}</script>
+<style>
+:root{
+  --f:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --bg:#000;--sf:#0A0A0A;--sf2:#121212;--sf3:#1C1C1C;--ink:#F5F5F5;--mut:#8C8C8C;
+  --bd:rgba(255,255,255,.1);--bd2:rgba(255,255,255,.2);
+  --ac:#fff;--ac2:#BDBDBD;--grad:linear-gradient(135deg,#fff,#CFCFCF);
+  --ok:#22C55E;--err:#F43F5E;--amb:#FBBF24;
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);height:100dvh;display:flex;flex-direction:column;align-items:center;overflow:hidden;overscroll-behavior-y:none;-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased}
+input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
+button,a{font:inherit;color:inherit;touch-action:manipulation}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac2);outline-offset:3px;border-radius:12px}
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 38% at 50% -8%,rgba(255,255,255,.07),transparent)}
+html.lite .glow{background:radial-gradient(60% 45% at 15% -5%,rgba(255,255,255,.18),transparent)}
+.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.i.s{width:16px;height:16px}.i.l{width:26px;height:26px}.i.f{fill:currentColor;stroke:none}
+
+/* HEADER */
+.bar{flex-shrink:0;width:min(100% - 32px,1040px);display:flex;align-items:center;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 0 12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.02em}
+.lg{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--grad);color:#05101F;box-shadow:none}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--sf);font-size:12.5px;font-weight:600;color:var(--mut)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--mut)}
+.pill.on i{background:var(--ok);box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+.pill.off i{background:var(--err);box-shadow:0 0 0 3px rgba(244,63,94,.2)}
+
+/* LAYOUT */
+.wrap{width:min(100% - 32px,1040px);flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.wrap::-webkit-scrollbar{display:none}
+.screen{display:none;flex-direction:column;gap:16px;width:100%;margin:0 auto;padding:8px 0 28px;max-width:520px;flex-shrink:0}
+.screen.active{display:flex;animation:up .45s var(--ease)}
+.screen.c{align-items:center;text-align:center}
+@keyframes up{from{opacity:0;transform:translate3d(0,12px,0)}}
+html.lite .screen.active{animation:none}
+.h2{font-size:26px;line-height:1.15;letter-spacing:-.035em;font-weight:700}
+.sub{font-size:14.5px;line-height:1.6;color:var(--mut);margin-top:8px}
+.screen.c .sub{max-width:340px}
+.eyebrow{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:99px;border:1px solid var(--bd2);background:rgba(255,255,255,.12);color:#E5E5E5;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.lnk{align-self:center;padding:10px 16px;color:var(--mut);font-size:14px;font-weight:600}
+.lnk:hover{color:var(--ink)}
+.foot{flex-shrink:0;width:min(100% - 32px,1040px);padding:10px 0 max(14px,env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--mut);border-top:1px solid var(--bd)}
+
+/* CARD & BUTTON */
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:22px;none}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:250px;margin-inline:auto;align-self:center;padding:15px 22px;border-radius:14px;background:var(--grad);color:#000;font-size:15.5px;font-weight:700;letter-spacing:-.01em;text-decoration:none;box-shadow:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .18s,filter .18s}
+.btn .i{transition:transform .2s var(--ease)}
+@media(hover:hover){.btn:not([disabled]):hover{transform:translateY(-2px);filter:brightness(1.08)}.btn:not([disabled]):hover .go{transform:translateX(4px)}}
+.btn:not([disabled]):active{transform:scale(.95);transition-duration:.12s}
+.btn[disabled]{background:var(--sf3);color:var(--mut);box-shadow:none;cursor:not-allowed}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:250px;margin-inline:auto;align-self:center;padding:13px 20px;border-radius:14px;border:1px solid var(--bd2);background:var(--sf2);font-size:14.5px;font-weight:600;transition:background .2s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.btn2:hover{background:var(--sf3)}.btn2:active{transform:scale(.95);transition-duration:.12s}
+.btn2[disabled]{opacity:.5;cursor:not-allowed}
+.mini{transition:transform .35s cubic-bezier(.34,1.56,.64,1);display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;border:1px solid var(--bd2);background:var(--sf2);font-size:13px;font-weight:600}
+.mini.p{background:var(--ac);border-color:var(--ac);color:#000}
+.mini:active{transform:scale(.92)}
+
+/* DASHBOARD */
+#screen-intro{max-width:640px;text-align:center}
+#screen-intro.active{display:flex;justify-content:center;align-items:center;min-height:calc(100dvh - 190px)}
+.hl{font-size:clamp(38px,6.4vw,64px);line-height:1.04;letter-spacing:-.045em;font-weight:800}
+.acc{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:16px auto 0;font-size:16.5px;line-height:1.65;color:var(--mut);max-width:460px}
+.cta{display:flex;flex-direction:column;gap:12px;margin:28px auto 0;max-width:340px}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:22px;font-size:13px;font-weight:600;color:var(--mut)}
+.trust span{display:inline-flex;align-items:center;gap:6px}.trust .i{color:var(--ac2)}
+
+/* TABS (workspace) */
+.tabs{display:none;flex-shrink:0;width:min(100% - 32px,520px);margin:0 auto 6px;padding:5px;gap:4px;border-radius:16px;border:1px solid var(--bd);background:var(--sf)}
+.tabs.show{display:grid;grid-template-columns:repeat(3,1fr)}
+.tb{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 6px;border-radius:12px;color:var(--mut);font-size:13px;font-weight:700;transition:background .2s,color .2s}
+.tb.on{background:var(--sf3);color:var(--ink);box-shadow:inset 0 0 0 1px var(--bd2)}
+.tb.on .i{color:var(--ac2)}
+@media(max-width:380px){.tb .i{display:none}}
+
+/* UPLOAD */
+.drop{position:relative;cursor:pointer;padding:34px 18px;text-align:center;border-radius:22px;border:1.5px dashed var(--bd2);background:rgba(255,255,255,.05);transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.drop:hover{border-color:var(--ac);background:rgba(255,255,255,.09)}.drop:active{transform:scale(.985)}
+.drop.has-file{border-style:solid;border-color:var(--ac);padding:16px}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.dic{width:56px;height:56px;margin:0 auto 12px;border-radius:16px;background:var(--grad);color:#000;display:grid;place-items:center;transition:all .25s var(--ease)}
+.drop.has-file .dic{width:40px;height:40px;margin-bottom:8px;border-radius:12px}
+.drop-t{font-size:17px;font-weight:700;letter-spacing:-.02em}.drop.has-file .drop-t{font-size:14.5px}
+.drop-h{margin-top:4px;font-size:13px;color:var(--mut)}.drop.has-file .drop-h{display:none}
+.finfo{display:none;padding:14px}.finfo.show{display:block;animation:up .35s var(--ease)}
+.fname{margin-bottom:12px;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fgrid.one{grid-template-columns:1fr}
+.fgrid>div{min-width:0;padding:12px 14px;border-radius:14px;background:var(--sf2);border:1px solid var(--bd)}
+.fgrid b{display:block;font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fgrid b small{margin-left:3px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.fgrid span{display:block;margin-top:3px;font-size:12px;color:var(--mut)}
+.cf-wrap{display:flex;justify-content:center;min-height:65px;border-radius:12px;overflow:hidden}
+.sk{position:relative;overflow:hidden;background:var(--sf3);border-radius:10px}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);animation:shim 1.4s infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+.skc{width:100%;padding:12px;display:flex;flex-direction:column;gap:10px}.skc .sk-img{height:150px;border-radius:14px}.skc .sk-l{height:13px}
+.fgrid b.sk{height:26px;width:76px}
+
+/* PHOTO */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg button{position:relative;padding:12px 14px;text-align:left;border-radius:14px;border:1px solid var(--bd);background:var(--sf);transition:all .2s}
+.seg b{display:block;font-size:15px;font-weight:700}.seg span{display:block;margin-top:2px;font-size:12px;color:var(--mut)}
+.seg button.on{border-color:var(--ac);background:rgba(255,255,255,.12);box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+.cmpH{display:flex;justify-content:center}
+.cmp{position:relative;overflow:hidden;--p:50%;width:100%;aspect-ratio:3/4;border-radius:18px;border:1px solid var(--bd2);background:var(--sf2);cursor:ew-resize;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.cmp[data-l="before"] #cmpBefore,.cmp[data-l="after"] #cmpAfter{z-index:2;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp .hd{position:absolute;top:0;bottom:0;left:var(--p);width:0;z-index:3;pointer-events:none}
+.cmp .hd::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.6)}
+.cmp .knob{position:absolute;top:50%;left:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#000;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.cmp .lb{position:absolute;top:10px;z-index:4;padding:5px 11px;border-radius:99px;background:rgba(0,0,0,.7);border:1px solid var(--bd2);color:#fff;font-size:12px;font-weight:700;pointer-events:none}
+.cmp .lb.l{left:10px}.cmp .lb.r{right:10px}
+
+/* ALIGHT MOTION */
+.stp{display:flex;align-items:center;justify-content:center;padding:2px 0}
+.stp b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mut);border:1px solid var(--bd2);background:var(--sf);transition:all .3s}
+.stp b.on{background:var(--grad);color:#000;border-color:transparent}
+.stp b.done{background:rgba(255,255,255,.18);color:var(--ac2);border-color:var(--ac)}
+.stp u{width:46px;height:2px;margin:0 8px;border-radius:2px;background:var(--bd2)}.stp u.done{background:var(--ac)}
+.amic{width:52px;height:52px;margin-bottom:14px;border-radius:15px;background:var(--grad);color:#000;display:grid;place-items:center}
+.amic.ok{background:var(--ok);color:#fff;animation:pop .5s var(--ease)}
+.fc{padding:22px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.field label{display:block;margin:0 0 8px 2px;font-size:13px;font-weight:600;color:var(--mut)}
+.inp{display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:14px;border:1px solid var(--bd2);background:var(--bg);transition:border-color .2s,box-shadow .2s}
+.inp:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px rgba(255,255,255,.18)}.inp.ok{border-color:var(--ok)}
+.inp .i{color:var(--mut)}.inp .mini .i{color:inherit}
+.inp input{flex:1;min-width:0;height:52px;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px;font-weight:600;-webkit-appearance:none;appearance:none}
+.inp.ta{flex-direction:column;align-items:stretch;padding:0}
+.inp textarea{width:100%;height:96px;padding:14px 14px 4px;border:0;outline:0;resize:none;background:transparent;color:var(--ink);font-size:15px;font-weight:600;line-height:1.45;word-break:break-all;-webkit-appearance:none;appearance:none}
+.inp input::placeholder,.inp textarea::placeholder{color:var(--mut);opacity:.55;font-weight:500}
+.inp.bad{border-color:var(--err)}
+.tact{display:flex;gap:8px;padding:0 10px 10px;justify-content:flex-end}
+.amerr{padding:11px 14px;border-radius:12px;border:1px solid rgba(244,63,94,.5);background:rgba(244,63,94,.1);color:var(--err);font-size:13px;font-weight:600;line-height:1.5;text-align:left}
+.amerr[hidden]{display:none}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 13px;border-radius:99px;border:1px solid var(--bd2);background:var(--sf2);font-size:13px;font-weight:600}
+.chip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kv{border-radius:14px;border:1px solid var(--bd);background:var(--bg);text-align:left}
+.kv div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 16px;font-size:14px}
+.kv div+div{border-top:1px solid var(--bd)}.kv span{color:var(--mut)}
+.kv b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.kv b.ok{color:var(--ok)}.kv b.pm{padding:3px 10px;border-radius:99px;background:rgba(251,191,36,.15);color:var(--amb);font-size:12.5px}
+
+/* PEMBAYARAN (QRIS) */
+.paysec{display:none;flex-direction:column;gap:14px}
+.paysec.show{display:flex;animation:up .35s var(--ease)}
+.pbox{padding:6px 16px;border-radius:14px;border:1px solid var(--bd);background:var(--bg)}
+.pbox div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;font-size:14px}
+.pbox div+div{border-top:1px solid var(--bd)}.pbox span{color:var(--mut)}.pbox b{font-weight:700}
+.pamt{text-align:center;font-size:34px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pamt small{display:block;margin-bottom:2px;font-size:12.5px;font-weight:600;letter-spacing:0;color:var(--mut)}
+.qrw{position:relative;width:100%;max-width:264px;aspect-ratio:1;margin:0 auto;padding:12px;border-radius:20px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.qrw img{width:100%;height:100%;object-fit:contain;display:block;-webkit-user-select:none;user-select:none}
+.qrw .sk{position:absolute;inset:12px;border-radius:12px;background:#E5E5E5}
+.qrw .sk::after{background:linear-gradient(90deg,transparent,rgba(0,0,0,.08),transparent)}
+.qrl{position:absolute;inset:12px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#333;font-size:13px;font-weight:700;text-align:center;pointer-events:none}
+.qrl[hidden]{display:none}
+.spin{width:30px;height:30px;border-radius:50%;border:3px solid rgba(0,0,0,.15);border-top-color:#111;animation:spn .8s linear infinite}
+@keyframes spn{to{transform:rotate(360deg)}}
+.ptm{text-align:center;font-size:13px;line-height:1.5;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums}
+.ptm b{color:var(--ink)}
+.pwait{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut)}
+.pwait i{width:8px;height:8px;border-radius:50%;background:var(--amb);animation:pls 1.2s ease-in-out infinite}
+@keyframes pls{50%{opacity:.25;transform:scale(.7)}}
+.okring{width:96px;height:96px;margin:6px auto 0;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;box-shadow:0 0 0 12px rgba(34,197,94,.14);animation:pop .55s var(--ease)}
+.okring svg{width:46px;height:46px;stroke-width:3.2;stroke-dasharray:30;stroke-dashoffset:30;animation:dr .5s .25s var(--ease) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.pcenter{text-align:center}
+.pcenter .sub{margin-top:6px}
+
+/* LOADING / STATUS */
+.meter{width:100%}
+.track{height:10px;border-radius:99px;background:var(--sf3);overflow:hidden}
+.fill{display:block;height:100%;width:100%;background:var(--grad);border-radius:99px;transform-origin:left;transform:scaleX(0);transition:transform .3s linear}
+.meter:not(.prog) .fill{width:38%;transform:none;animation:ind 1.15s ease-in-out infinite}
+@keyframes ind{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
+.mrow{display:flex;justify-content:space-between;align-items:center;margin-top:10px;min-height:24px;font-size:14px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums}
+#ringPct{display:none;font-size:22px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+#ringPct small{font-size:13px;font-weight:600;color:var(--mut);margin-left:1px}
+.meter.prog #ringPct{display:block}
+.mbline{display:none}.mbline.show{display:block}.mbline b{color:var(--ink)}
+.badge{width:80px;height:80px;margin:6px 0 4px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;box-shadow:0 0 0 10px rgba(34,197,94,.14);animation:pop .5s var(--ease)}
+.badge.err{background:var(--err);box-shadow:0 0 0 10px rgba(244,63,94,.14)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.code{width:100%;padding:18px 14px;border-radius:18px;cursor:pointer;border:1.5px dashed var(--ac);background:rgba(255,255,255,.08);transition:transform .2s}
+.code:active{transform:scale(.98)}
+.code-t{font-size:20px;font-weight:800;letter-spacing:1.5px;word-break:break-all;-webkit-user-select:all;user-select:all}
+.tag{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:99px;background:var(--sf2);font-size:12px;font-weight:600;color:var(--mut)}
+.steps{width:100%;padding:16px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.step{display:flex;align-items:center;gap:12px;font-size:14.5px;font-weight:500}
+.step span{width:26px;height:26px;border-radius:50%;background:var(--grad);color:#000;font-size:12.5px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.toast{position:fixed;top:calc(env(safe-area-inset-top) + 16px);left:50%;transform:translate(-50%,-90px);z-index:1100;padding:12px 20px;border-radius:99px;background:var(--sf3);border:1px solid var(--bd2);color:var(--ink);font-size:14px;font-weight:600;opacity:0;pointer-events:none;max-width:calc(100% - 32px);text-align:center;transition:transform .35s var(--ease),opacity .25s;box-shadow:0 16px 40px -10px rgba(0,0,0,.8)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* DONASI */
+.modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.82);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.modal.show{opacity:1;visibility:visible;transition:opacity .25s}
+.sheet{position:relative;width:100%;max-width:360px;padding:30px 22px 14px;text-align:center;transform:translate3d(0,20px,0) scale(.96);transition:transform .4s var(--ease)}
+.modal.show .sheet{transform:none}
+.sx{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--bd2);background:var(--sf2);display:grid;place-items:center}
+.cup{width:64px;height:64px;margin:0 auto 16px;border-radius:18px;background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#1A1000;display:grid;place-items:center}
+.sheet h3{font-size:22px;font-weight:700;letter-spacing:-.03em;margin-bottom:8px}
+.sheet p{font-size:14.5px;line-height:1.6;color:var(--mut);max-width:290px;margin:0 auto 18px}
+.sheet .lnk{display:block;width:100%;margin-top:4px}
+
+/* TUTORIAL VIDEO */
+.tutbox{border-radius:14px;overflow:hidden;background:#000;margin:0 auto 14px;border:1px solid var(--bd2)}
+.tutbox video{width:100%;max-height:40dvh;display:block;background:#000}
+.tutbox iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.tuterr{font-size:14px;line-height:1.6;color:var(--mut);padding:26px 14px;border-radius:14px;border:1px dashed var(--bd2);margin-bottom:14px}
+.tutsteps{list-style:none;text-align:left;margin:0 auto 16px;padding:0;font-size:13.5px;line-height:1.55;color:var(--mut);counter-reset:s}
+#tut{align-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 14px)}
+#tut .sheet{max-width:430px;max-height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:22px 18px 16px}
+#tut .sheet h3{font-size:20px;margin:0 36px 6px;line-height:1.25}
+#tut .sheet p{font-size:13.5px;line-height:1.5;margin:0 auto 12px}
+#tut .tutsteps{font-size:13px;margin-bottom:10px}
+.tutsteps li{counter-increment:s;display:flex;gap:10px;margin-bottom:6px}
+.tutsteps li:before{content:counter(s);flex:none;width:20px;height:20px;border-radius:50%;background:var(--sf3);color:var(--ink);font-size:11.5px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+
+/* DOCK */
+.dock{display:none;position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(100% - 24px,420px);grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;border-radius:22px;background:#0A0A0A;border:1px solid var(--bd2)}
+body.hasdock .dock{display:grid}body.hasdock .foot{display:none}body.hasdock .screen{padding-bottom:104px}
+.dk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding:6px 2px;border-radius:16px;color:var(--mut);font-size:10.5px;font-weight:600;letter-spacing:.01em}
+.dk .i{width:22px;height:22px;stroke-width:1.8}
+.dk:hover{color:var(--ink)}
+.dk{position:relative;z-index:1;-webkit-user-select:none;user-select:none}
+.dk .i{transition:transform .35s var(--ease)}
+.dk:active .i{transform:scale(1.15)}
+.dk.on{color:var(--ink);background:var(--sf3)}
+
+/* TOMBOL MELAYANG (Info / Support / Donate) */
+.fab{position:fixed;z-index:55;right:max(12px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 52px);display:flex;flex-direction:column;gap:8px}
+body.onintro .fab{display:none}
+body.hasdock .fab{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 88px)}
+.fab a,.fab button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--bd2);background:rgba(18,18,18,.92);color:var(--ink);text-decoration:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.8);transition:transform .15s var(--ease),background .2s}
+.fab a:active,.fab button:active{transform:scale(.92);background:var(--sf3)}
+.fab .dn{background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#1A1000;border-color:transparent}
+
+/* DOWNLOADER */
+#dlUrl{height:50px;padding:12px 14px 0;font-size:14px;line-height:1.4}
+.bdg{width:36px;height:36px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;background:var(--sf3);color:#fff;font-style:normal;font-size:15px;font-weight:800;transition:background .3s,color .3s}
+.dlhero{display:flex;align-items:center;gap:14px}
+.dlhero>i{width:52px;height:52px;flex-shrink:0;border-radius:16px;display:grid;place-items:center;background:var(--grad);color:#000}
+.dlhero .sub{margin-top:4px}
+.dlstat{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--bd);background:var(--sf);transition:border-color .25s}
+.dlstat.ok{border-color:rgba(34,197,94,.45)}.dlstat.bad{border-color:rgba(244,63,94,.5)}
+.dlstat b{display:block;font-size:14px;font-weight:700}
+.dlstat small{display:block;margin-top:1px;font-size:12px;color:var(--mut)}
+.dlstat.bad small{color:var(--err)}
+.dlplat{display:flex;flex-wrap:wrap;gap:6px}
+.pch{display:inline-flex;align-items:center;padding:6px 11px;border-radius:99px;border:1px solid var(--bd);background:var(--sf);font-size:11.5px;font-weight:600;color:var(--mut);transition:background .25s,color .25s,border-color .25s}
+.pch i{width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--c,var(--mut))}
+.pch.on{background:var(--ac);border-color:var(--ac);color:#000}
+.dlnote{text-align:center;font-size:11.5px;line-height:1.5;color:var(--mut)}
+.dlopt{display:none;flex-direction:column;gap:12px;padding:14px;border-radius:18px;border:1px solid var(--bd);background:var(--sf)}.dlopt.show{display:flex}
+.dlopt>small{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.dlq{display:none;gap:8px;flex-wrap:wrap}.dlq.show{display:flex}
+.qb.on{background:var(--ac);border-color:var(--ac);color:#000}
+.dlbrand{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;border:1px solid var(--bd);background:var(--sf)}
+.dlbrand>div{flex:1;min-width:0}
+.dlbrand b{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.dlbrand small{display:block;margin-top:1px;font-size:12px;line-height:1.4;color:var(--mut)}
+.okc{width:28px;height:28px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:rgba(34,197,94,.15);color:var(--ok)}
+.dlcard{padding:0;overflow:hidden;border-radius:24px}
+.dlprev{display:flex;flex-direction:column;width:100%}
+.dlprev:empty{display:none}
+.dlprev video{display:block;width:100%;max-height:50vh;background:#000;object-fit:contain}
+.dlprev audio{width:calc(100% - 28px);margin:14px 14px 0}
+.dlprev small{padding:14px 14px 0;font-size:12.5px;color:var(--mut)}
+.dlinfo{display:flex;align-items:center;gap:12px;padding:14px}
+.dlinfo img{width:56px;height:56px;flex-shrink:0;border-radius:14px;object-fit:cover;background:var(--sf3)}
+.dlinfo img[hidden]{display:none}
+.dlinfo>div{min-width:0}
+.dlinfo b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.4;word-break:break-word}
+.dlinfo span{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--mut)}
+.dlchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dlchips:empty{display:none}
+.dlchips em{padding:3px 9px;border-radius:99px;background:var(--sf3);font-style:normal;font-size:11.5px;font-weight:600;color:var(--mut)}
+.dllist{display:flex;flex-direction:column;gap:8px;width:100%;max-width:270px;margin:0 auto}
+.dllist>*{animation:up .5s var(--ease) both;animation-delay:calc(var(--n,0)*45ms)}
+html.lite .dllist>*{animation:none}
+.dlh{display:flex;align-items:center;gap:8px;margin:10px 2px 0;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.dlh::after{content:"";flex:1;height:1px;background:var(--bd)}
+.dlrow{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:16px;border:1px solid var(--bd2);background:var(--sf2);color:var(--ink);text-decoration:none;transition:background .2s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.dlrow:hover{background:var(--sf3)}.dlrow:active{transform:scale(.96);transition-duration:.12s}
+.dlrow .ri{width:34px;height:34px;flex-shrink:0;border-radius:11px;display:grid;place-items:center;background:var(--sf3)}
+.dlrow .rt{flex:1;min-width:0}
+.dlrow .rt b{display:block;font-size:14px;font-weight:700;letter-spacing:-.01em}
+.dlrow .rt b em{margin-left:7px;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.12);font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.03em;vertical-align:1px}
+.dlrow .rt small{display:block;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:500;color:var(--mut)}
+.dlrow .rg{width:32px;height:32px;padding:8px;flex-shrink:0;border-radius:50%;background:var(--sf3);color:var(--ink)}
+.dlrow.pri{background:var(--grad);color:#000;border-color:transparent;--rip:rgba(0,0,0,.16)}
+.dlrow.pri .ri{background:rgba(0,0,0,.1)}
+.dlrow.pri .rt b em{background:rgba(0,0,0,.12)}
+.dlrow.pri .rt small{color:rgba(0,0,0,.6)}
+.dlrow.pri .rg{background:#000;color:#fff}
+.dlimgs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.dlcell{overflow:hidden;border-radius:14px;border:1px solid var(--bd2);background:var(--sf2)}
+.dlimg{position:relative;display:block;aspect-ratio:1;background:var(--sf3)}
+.dlimg img{width:100%;height:100%;object-fit:cover;display:block}
+.dlimg em{position:absolute;left:6px;top:6px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font-style:normal;font-size:11px;font-weight:700}
+.dlone{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;border-top:1px solid var(--bd);color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:600}
+.dlone:active{background:var(--sf3)}
+
+/* RIPPLE KLIK */
+.btn,.btn2,.mini,.dk,.dlrow,.dlone,.fab a,.fab button,.lnk,.seg button{position:relative;overflow:hidden;isolation:isolate}
+.sx{overflow:hidden;isolation:isolate}
+.btn,.mini.p,.fab .dn{--rip:rgba(0,0,0,.16)}
+.rip{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background:var(--rip,rgba(255,255,255,.16));transform:scale(0);opacity:1;animation:rip .65s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.fab a,.fab button{will-change:transform}
+/* SPLASH */
+#splash{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:var(--bg);transition:opacity .45s,visibility 0s .45s}
+#splash.hide{opacity:0;visibility:hidden}
+.spl{text-align:center}.spl .lg{width:64px;height:64px;border-radius:20px;margin:0 auto 18px;animation:pul 1.4s ease-in-out infinite}
+.spl .lg .i{width:28px;height:28px}
+.spl b{display:block;font-size:20px;letter-spacing:-.03em}
+.spl .track{width:150px;margin:18px auto 0;height:4px}
+.spl .fill{width:40%;transform:none;animation:ind 1.1s ease-in-out infinite}
+@keyframes pul{50%{transform:scale(1.08);box-shadow:none}}
+/* RESPONSIF */
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* SEWA BOT */
+.swnote{font-size:12.5px;line-height:1.6;color:var(--mut);text-align:center}
+.swstate{padding:11px 14px;border-radius:12px;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.1);color:var(--amb);font-size:13px;font-weight:600;line-height:1.5;text-align:left}
+.swstate[hidden]{display:none}
+.kv b.wr{white-space:normal;text-align:right;overflow:visible}
+.seg button b{font-size:16px}.seg button span{font-size:13px;font-weight:700;color:var(--ink)}
+</style>
+</head>
+<body class="onintro">
+<div class="glow" aria-hidden="true"></div>
+<div id="splash"><div class="spl"><div class="lg"><svg class="i f"><use href="#i-spark"/></svg></div><b>Story Clean</b><div class="track"><i class="fill"></i></div></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l2.4 6.3 6.3 2.4-6.3 2.4L12 19.9l-2.4-6.3-6.3-2.4 6.3-2.4z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22 6 12 13 2 6"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></symbol>
+  <symbol id="i-slide" viewBox="0 0 24 24"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5z"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><line x1="12" y1="4" x2="12" y2="8"/><circle cx="12" cy="3.2" r="1"/><circle cx="9" cy="14" r="1.1"/><circle cx="15" cy="14" r="1.1"/><line x1="2" y1="13" x2="4" y2="13"/><line x1="20" y1="13" x2="22" y2="13"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+</svg>
+
+<div id="toast" class="toast" role="status">Kode berhasil disalin</div>
+
+<div id="donate" class="modal" role="dialog" aria-modal="true" onclick="if(event.target===this)donateGo()">
+  <div class="sheet card">
+    <button type="button" class="sx" onclick="donateGo()" aria-label="Tutup"><svg class="i s"><use href="#i-x"/></svg></button>
+    <div class="cup"><svg class="i l"><use href="#i-cup"/></svg></div>
+    <h3>Traktir kopi</h3>
+    <p>Dukunganmu membantu Story Clean terus berkembang, menjaga layanan tetap berjalan, dan menghadirkan fitur baru.</p>
+    <a id="donateLink" href="https://sociabuzz.com/vannz505/support" target="_blank" rel="noopener noreferrer" class="btn" onclick="setTimeout(donateGo,300)"><span>Traktir kopi</span><svg class="i go"><use href="#i-arrow"/></svg></a>
+    <button type="button" class="lnk" onclick="donateGo()">Lanjutkan tanpa donasi</button>
+  </div>
+</div>
+
+<div id="tut" class="modal" role="dialog" aria-modal="true" aria-label="Tutorial magic link" onclick="if(event.target===this)tutClose()">
+  <div class="sheet card">
+    <button type="button" class="sx" onclick="tutClose()" aria-label="Tutup"><svg class="i s"><use href="#i-x"/></svg></button>
+    <h3 id="tutTitle">Cara dapat magic link</h3>
+    <p id="tutSub" style="max-width:none">Tonton videonya, lalu tempel link dari email ke halaman verifikasi.</p>
+    <div class="tutbox" id="tutBox"></div>
+    <div class="tuterr" id="tutErr" hidden>Video tutorial belum tersedia. Ikuti langkah di bawah ini.</div>
+    <ol class="tutsteps" id="tutSteps">
+      <li>Buka email dari Alight Motion (cek Inbox dan juga Spam).</li>
+      <li>Salin URL verifikasi dari tombol atau link di email itu. URL harus lengkap.</li>
+      <li>Kembali ke sini, tempel di kolom Magic link, lalu tekan Verifikasi sekarang.</li>
+    </ol>
+    <button type="button" class="lnk" onclick="tutClose()">Tutup</button>
+  </div>
+</div>
+
+<header class="bar">
+  <div class="brand" role="button" tabindex="0" style="cursor:pointer" onclick="showScreen('screen-intro')"><span class="lg" aria-hidden="true"><svg class="i s f"><use href="#i-spark"/></svg></span><span>Story Clean</span></div>
+  <span class="pill" id="svcPill" role="status"><i></i><span id="svcTxt">Memeriksa…</span></span>
+</header>
+
+
+<main class="wrap" id="wrap">
+
+  <!-- DASHBOARD -->
+  <section id="screen-intro" class="screen active">
+    <div>
+      <span class="eyebrow">Platform media &amp; kreator</span>
+      <h1 class="hl">Kualitas tajam,<br><span class="acc">tanpa ribet.</span></h1>
+      <p class="lead">Kirim Status WhatsApp tetap HD, perbesar foto dengan AI, aktifkan Alight Motion Premium, dan unduh video dari berbagai platform. Semua langsung dari browser.</p>
+      <div class="cta"><button type="button" class="btn" onclick="startApp()"><span>Mulai</span><svg class="i go"><use href="#i-arrow"/></svg></button></div>
+      <div class="trust"><span><svg class="i s"><use href="#i-shield"/></svg>Terverifikasi aman</span><span><svg class="i s"><use href="#i-bolt"/></svg>Proses cepat</span><span><svg class="i s"><use href="#i-globe"/></svg>Semua perangkat</span></div>
+    </div>
+  </section>
+
+  <!-- STORY HD -->
+  <section id="screen-upload" class="screen">
+    <div><span class="eyebrow">Story HD</span><h2 class="h2">Pilih file</h2><p class="sub">Video atau foto yang ingin kamu jadikan status.</p></div>
+    <button type="button" class="btn2" onclick="tutOpen('story')"><svg class="i s"><use href="#i-play"/></svg><span>Tutorial pakai Story HD</span></button>
+    <div class="drop" id="dropZone">
+      <div class="dic"><svg class="i l"><use href="#i-upload"/></svg></div>
+      <div class="drop-t" id="dropT">Ketuk untuk memilih</div>
+      <div class="drop-h">Mendukung semua format video dan foto</div>
+      <input type="file" id="mediaInput" accept="video/*,image/*" onchange="handleFileSelect()" aria-label="Pilih file">
+    </div>
+    <div class="finfo card" id="fileInfo">
+      <div class="fname" id="fName">-</div>
+      <div class="fgrid" id="fGrid">
+        <div><b id="fSize">-</b><span>Ukuran file</span></div>
+        <div id="fFpsBox"><b id="fFps">-</b><span>Frame rate</span></div>
+      </div>
+    </div>
+    <div class="cf-wrap"><div id="cfBox"></div></div>
+    <button type="button" id="btnContinue" class="btn" disabled onclick="handleContinue()"><span>Lanjutkan</span><svg class="i go"><use href="#i-arrow"/></svg></button>
+      </section>
+
+  <!-- FOTO ULTRA HD -->
+  <section id="screen-photo" class="screen">
+    <div><span class="eyebrow">Foto Ultra HD</span><h2 class="h2">Pilih foto</h2><p class="sub">AI akan menajamkan dan memperbesar resolusinya.</p></div>
+    <div class="drop" id="phDrop">
+      <div class="dic"><svg class="i l"><use href="#i-upload"/></svg></div>
+      <div class="drop-t" id="phDropT">Ketuk untuk memilih foto</div>
+      <div class="drop-h">JPG, PNG, atau WebP · maks. 20 MB</div>
+      <input type="file" id="phInput" accept="image/*" aria-label="Pilih foto">
+    </div>
+    <div class="finfo card" id="phInfo">
+      <div class="fname" id="phName">-</div>
+      <div class="fgrid">
+        <div><b id="phSize">-</b><span>Ukuran file</span></div>
+        <div><b id="phDim">-</b><span>Resolusi asli</span></div>
+      </div>
+    </div>
+    <div class="seg" id="phSeg" role="radiogroup" aria-label="Mode">
+      <button type="button" class="on" data-m="ultra" role="radio" aria-checked="true"><b>Ultra</b><span>Hasil terbaik</span></button>
+      <button type="button" data-m="hd" role="radio" aria-checked="false"><b>HD</b><span>Standar</span></button>
+    </div>
+    <div class="cf-wrap"><div id="phCfBox"></div></div>
+    <button type="button" id="phGo" class="btn" disabled><span>Tingkatkan foto</span><svg class="i go"><use href="#i-arrow"/></svg></button>
+      </section>
+
+  <section id="screen-photo-result" class="screen">
+    <div><span class="eyebrow">Selesai</span><h2 class="h2">Hasilnya sudah jadi</h2><p class="sub" id="phResT">Geser garis untuk membandingkan.</p></div>
+    <div class="cmpH" id="cmpHolder">
+      <div class="cmp" id="cmp" data-l="before" tabindex="0" role="slider" aria-label="Bandingkan sebelum dan sesudah" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <img id="cmpAfter" alt="Sesudah" draggable="false">
+        <img id="cmpBefore" alt="Sebelum" draggable="false">
+        <span class="lb l" id="lbL">Sebelum</span><span class="lb r" id="lbR">Sesudah</span>
+        <div class="hd"><div class="knob"><svg class="i s"><use href="#i-slide"/></svg></div></div>
+      </div>
+    </div>
+    <div class="fgrid card" style="padding:12px">
+      <div><b id="phResDim">-</b><span id="phResSub">Resolusi hasil</span></div>
+      <div><b id="phResSize">-</b><span>Ukuran hasil</span></div>
+    </div>
+    <a id="phDl" class="btn" href="#" download><svg class="i"><use href="#i-download"/></svg><span>Unduh foto HD</span></a>
+    <button type="button" class="btn2" id="phAgain">Foto lain</button>
+    <p class="sub" style="text-align:center;font-size:12.5px">Hasil tersedia 10 menit. Unduh sebelum keluar dari halaman ini.</p>
+  </section>
+
+  <!-- DOWNLOADER -->
+  <section id="screen-dl" class="screen">
+    <div class="dlhero"><i><svg class="i l"><use href="#i-download"/></svg></i><div><h2 class="h2">Downloader</h2><p class="sub">Tempel link, platform dikenali otomatis.</p></div></div>
+    <div class="field">
+      <label for="dlUrl">Link video, musik, atau foto</label>
+      <div class="inp ta" id="dlBox"><textarea id="dlUrl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="2000" placeholder="https://..." oninput="dlChk()"></textarea>
+        <div class="tact"><button type="button" class="mini" onclick="dlClear()">Hapus</button><button type="button" class="mini p" onclick="dlPaste()"><svg class="i s"><use href="#i-paste"/></svg>Tempel</button></div>
+      </div>
+    </div>
+    <div class="dlstat" id="dlChip"><i class="bdg" id="dlBdg"><svg class="i s"><use href="#i-link"/></svg></i><div><b id="dlChipT">Menunggu link…</b><small id="dlChipS">Mendukung 18 platform dan link umum</small></div></div>
+    <div class="dlopt" id="dlOpt">
+      <small>Format unduhan</small>
+      <div class="seg" id="dlFmt" role="radiogroup" aria-label="Format">
+        <button type="button" class="on" data-f="mp4" role="radio" aria-checked="true"><b>Video</b><span>MP4</span></button>
+        <button type="button" data-f="mp3" role="radio" aria-checked="false"><b>Audio</b><span>MP3</span></button>
+      </div>
+      <div class="dlq show" id="dlQ">
+        <button type="button" class="mini qb" data-q="360">360p</button>
+        <button type="button" class="mini qb on" data-q="720">720p</button>
+        <button type="button" class="mini qb" data-q="1080">1080p</button>
+      </div>
+    </div>
+    <div class="dlplat" id="dlPlat"></div>
+    <button type="button" id="dlGo" class="btn" disabled onclick="dlSubmit()"><span>Ambil media</span><svg class="i go"><use href="#i-arrow"/></svg></button>
+    <p class="dlnote">Hanya untuk konten publik. Hormati hak cipta pemilik konten.</p>
+  </section>
+
+  <section id="screen-dl-result" class="screen">
+    <div class="dlbrand"><i class="bdg" id="dlBadge">↓</i><div><b id="dlResPlat">Selesai</b><small id="dlResSub">Putar preview, lalu pilih unduhan.</small></div><span class="okc"><svg class="i s"><use href="#i-check"/></svg></span></div>
+    <div class="card dlcard">
+      <div class="dlprev" id="dlPrev"></div>
+      <div class="dlinfo"><img id="dlThumb" alt="" referrerpolicy="no-referrer" hidden><div><b id="dlTitle">-</b><span id="dlAuthor"></span><div class="dlchips" id="dlMeta"></div></div></div>
+    </div>
+    <div class="dllist" id="dlList"></div>
+    <button type="button" class="btn2" onclick="dlAgain()">Link lain</button>
+  </section>
+
+  <!-- ALIGHT MOTION -->
+  <section id="screen-am-email" class="screen">
+    <div class="stp" aria-hidden="true"><b class="on">1</b><u></u><b>2</b><u></u><b>3</b></div>
+    <div class="card fc">
+      <div><div class="amic"><svg class="i l"><use href="#i-mail"/></svg></div>
+      <h2 class="h2">Masukkan email</h2>
+      <p class="sub">Email ini akan jadi akun Alight Motion Premium. Setelah pembayaran, magic link dikirim otomatis ke inbox kamu.</p></div>
+      <div class="field">
+        <label for="amEmail">Alamat email</label>
+        <div class="inp" id="amEmailBox"><svg class="i s"><use href="#i-mail"/></svg><input type="email" id="amEmail" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120" placeholder="nama@gmail.com" oninput="amEmailChk()"></div>
+      </div>
+      <div class="cf-wrap"><div id="amCfBox"></div></div>
+      <button type="button" id="btnAmSend" class="btn" disabled onclick="amStart()"><span>Lanjutkan</span><svg class="i go"><use href="#i-arrow"/></svg></button>
+    </div>
+      </section>
+
+  <section id="screen-am-pay" class="screen">
+    <div class="stp" aria-hidden="true"><b class="done"><svg class="i s"><use href="#i-check"/></svg></b><u class="done"></u><b class="on">2</b><u></u><b>3</b></div>
+    <div class="card fc">
+
+      <!-- Tawaran bayar -->
+      <div class="paysec" id="paySecOffer">
+        <div><h2 class="h2" id="payOfferT">Aktivasi Premium</h2>
+        <p class="sub" id="payOfferSub">Aktivasi Alight Motion Premium untuk email di bawah. Bayar sekali lewat QRIS, lalu magic link langsung dikirim. Email yang sudah dibayar tapi belum diproses tidak perlu bayar lagi.</p></div>
+        <div class="chip"><svg class="i s"><use href="#i-mail"/></svg><span id="payChipOffer">-</span></div>
+        <div class="pbox">
+          <div><span>Paket</span><b id="payPaket">Alight Motion Premium</b></div>
+          <div><span>Metode</span><b>QRIS</b></div>
+          <div><span>Total</span><b id="payPrice">Rp 1.000</b></div>
+        </div>
+        <button type="button" class="btn" id="btnPayGo" onclick="payCreate()"><span id="btnPayGoT">Lanjut bayar</span><svg class="i go"><use href="#i-arrow"/></svg></button>
+        <button type="button" class="btn2" onclick="payBack()">Batal</button>
+      </div>
+
+      <!-- QRIS -->
+      <div class="paysec" id="paySecQr">
+        <div><h2 class="h2">Scan QRIS</h2>
+        <p class="sub">Buka aplikasi e-wallet atau mobile banking, scan kode, lalu bayar sesuai nominal.</p></div>
+        <div class="pamt"><small>Total bayar</small><span id="payAmt">Rp 1.000</span></div>
+        <div class="qrw"><div class="sk" id="qrSk"></div><div class="qrl" id="qrLoad"><div class="spin"></div><span>Membuat QRIS…</span></div><img id="qrImg" alt="QRIS pembayaran" draggable="false" referrerpolicy="no-referrer" decoding="async" hidden></div>
+        <div class="ptm">Berlaku <b id="payLeft">--:--</b></div>
+        <div class="pwait"><i></i><span id="payWait">Membuat QRIS, mohon tunggu…</span></div>
+        <button type="button" class="btn" id="btnPayChk" onclick="payCheck(true)"><span>Cek status pembayaran</span></button>
+        <button type="button" class="btn2" id="btnPayCancel" onclick="payCancel()">Batalkan pembayaran</button>
+      </div>
+
+      <!-- Berhasil -->
+      <div class="paysec pcenter" id="paySecOk">
+        <div class="okring"><svg class="i" viewBox="0 0 24 24"><use href="#i-check"/></svg></div>
+        <div><h2 class="h2" id="payOkT">Pembayaran diterima</h2>
+        <p class="sub" id="payOkS">Mengirim magic link ke emailmu…</p></div>
+        <div class="meter" id="payOkBar"><div class="track"><i class="fill"></i></div></div>
+        <button type="button" class="btn" id="btnPayRetry" style="display:none" onclick="paySend()"><span>Kirim ulang magic link</span></button>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="screen-am-link" class="screen">
+    <div class="stp" aria-hidden="true"><b class="done"><svg class="i s"><use href="#i-check"/></svg></b><u class="done"></u><b class="done"><svg class="i s"><use href="#i-check"/></svg></b><u class="done"></u><b class="on">3</b></div>
+    <div class="card fc">
+      <div><h2 class="h2">Tempel magic link</h2>
+      <p class="sub">Magic link sudah dikirim. Buka email (cek Inbox dan Spam), salin URL verifikasinya, lalu tempel di bawah. Kalau salah tempel, tidak perlu bayar lagi: tempel ulang saja.</p></div>
+      <div class="chip"><svg class="i s"><use href="#i-mail"/></svg><span id="amChip">-</span></div>
+      <button type="button" class="btn2" onclick="tutOpen('magic')"><svg class="i s"><use href="#i-play"/></svg><span>Tutorial dapat magic link</span></button>
+      <div class="field">
+        <label for="amLink">Magic link</label>
+        <div class="inp ta" id="amLinkBox"><textarea id="amLink" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="2000" placeholder="https://..." oninput="amLinkChk()"></textarea>
+          <div class="tact"><button type="button" class="mini" onclick="amClear()">Hapus</button><button type="button" class="mini p" onclick="amPaste()"><svg class="i s"><use href="#i-paste"/></svg>Tempel</button></div>
+        </div>
+      </div>
+      <div class="amerr" id="amLinkErr" role="alert" hidden></div>
+      <button type="button" class="btn" onclick="amVerif()"><span>Verifikasi sekarang</span><svg class="i go"><use href="#i-arrow"/></svg></button>
+      <button type="button" class="btn2" id="btnResend" onclick="amResend()">Kirim ulang magic link</button>
+    </div>
+  </section>
+
+  <section id="screen-am-done" class="screen">
+    <div class="stp" aria-hidden="true"><b class="done"><svg class="i s"><use href="#i-check"/></svg></b><u class="done"></u><b class="done"><svg class="i s"><use href="#i-check"/></svg></b><u class="done"></u><b class="on"><svg class="i s"><use href="#i-check"/></svg></b></div>
+    <div class="card fc">
+      <div><div class="amic ok"><svg class="i l"><use href="#i-check"/></svg></div>
+      <h2 class="h2">Berhasil</h2>
+      <p class="sub">Akun Alight Motion Premium sudah diproses. Buka aplikasinya dan nikmati fitur premium.</p></div>
+      <div class="kv"><div><span>Email</span><b id="amDoneEmail">-</b></div><div><span>Paket</span><b class="pm">Premium</b></div><div><span>Status</span><b class="ok">Terverifikasi</b></div></div>
+      <button type="button" class="btn" onclick="amReset()"><span>Verifikasi akun lain</span></button>
+    </div>
+  </section>
+
+  <!-- ALIGHT MOTION: PEMELIHARAAN -->
+  <section id="screen-am-maint" class="screen c">
+    <div class="card fc" style="align-items:center;text-align:center">
+      <div class="amic" style="margin-inline:auto"><svg class="i l"><use href="#i-wrench"/></svg></div>
+      <div><h2 class="h2">Sedang pemeliharaan</h2>
+      <p class="sub">Layanan Alight Motion Premium sedang dalam pemeliharaan. Silakan kembali lagi nanti. Kamu belum perlu membayar.</p></div>
+      <button type="button" class="btn" onclick="amEnter(false)"><span>Cek lagi</span></button>
+    </div>
+  </section>
+
+  <!-- SEWA BOT -->
+  <section id="screen-sw-plan" class="screen">
+    <div class="stp" aria-hidden="true"><b class="on">1</b><u></u><b>2</b><u></u><b>3</b></div>
+    <div class="card fc">
+      <div><div class="amic"><svg class="i l"><use href="#i-bot"/></svg></div>
+      <h2 class="h2">Sewa Bot SW HD</h2>
+      <p class="sub">Bot masuk otomatis ke grup WhatsApp kamu. Kirim video atau foto lewat dokumen di grup, atau kirim kode dari web ke grup, hasilnya HD. Saat masa sewa habis, bot keluar sendiri.</p></div>
+      <button type="button" class="btn2" onclick="tutOpen('sewa')"><svg class="i s"><use href="#i-play"/></svg><span>Tutorial sewa bot</span></button>
+      <div class="swstate" id="swState" hidden></div>
+      <div class="seg" id="swPlans" role="radiogroup" aria-label="Pilih paket"></div>
+      <div class="pbox">
+        <div><span>Masa aktif</span><b id="swDays">7 hari</b></div>
+        <div><span>Metode</span><b>QRIS</b></div>
+        <div><span>Total</span><b id="swTotal">Rp 3.000</b></div>
+      </div>
+      <div class="cf-wrap"><div id="swCfBox"></div></div>
+      <button type="button" id="btnSwStart" class="btn" disabled onclick="swStart()"><span>Lanjut bayar</span><svg class="i go"><use href="#i-arrow"/></svg></button>
+      <p class="swnote">Mau perpanjang grup yang sudah disewa? Pilih paket, bayar, lalu tempel link grup yang sama. Masa sewa otomatis ditambah.</p>
+    </div>
+  </section>
+
+  <section id="screen-sw-link" class="screen">
+    <div class="stp" aria-hidden="true"><b class="done"><svg class="i s"><use href="#i-check"/></svg></b><u class="done"></u><b class="done"><svg class="i s"><use href="#i-check"/></svg></b><u class="done"></u><b class="on">3</b></div>
+    <div class="card fc">
+      <div><h2 class="h2">Masukkan link grup</h2>
+      <p class="sub">Pembayaran diterima. Tempel link undangan grup WhatsApp kamu. Bot akan masuk otomatis dan membaca ID grup. Kalau grup ini masih disewa, masa sewanya otomatis diperpanjang.</p></div>
+      <div class="chip"><svg class="i s"><use href="#i-bot"/></svg><span id="swChip">-</span></div>
+      <button type="button" class="btn2" onclick="tutOpen('sewa')"><svg class="i s"><use href="#i-play"/></svg><span>Tutorial cara ambil link grup</span></button>
+      <div class="field">
+        <label for="swLink">Link grup WhatsApp</label>
+        <div class="inp ta" id="swLinkBox"><textarea id="swLink" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="300" placeholder="https://chat.whatsapp.com/..." oninput="swLinkChk()"></textarea>
+          <div class="tact"><button type="button" class="mini" onclick="swClear()">Hapus</button><button type="button" class="mini p" onclick="swPaste()"><svg class="i s"><use href="#i-paste"/></svg>Tempel</button></div>
+        </div>
+      </div>
+      <div class="amerr" id="swLinkErr" role="alert" hidden></div>
+      <button type="button" class="btn" onclick="swJoin()"><span>Masukkan bot</span><svg class="i go"><use href="#i-arrow"/></svg></button>
+      <p class="swnote">Kalau gagal, pembayaranmu tetap aman: perbaiki link lalu coba lagi. Grup dengan persetujuan admin: setujui permintaan masuk bot, lalu tekan tombol di atas lagi.</p>
+    </div>
+  </section>
+
+  <section id="screen-sw-done" class="screen">
+    <div class="stp" aria-hidden="true"><b class="done"><svg class="i s"><use href="#i-check"/></svg></b><u class="done"></u><b class="done"><svg class="i s"><use href="#i-check"/></svg></b><u class="done"></u><b class="on"><svg class="i s"><use href="#i-check"/></svg></b></div>
+    <div class="card fc">
+      <div><div class="amic ok"><svg class="i l"><use href="#i-check"/></svg></div>
+      <h2 class="h2" id="swDoneT">Bot berhasil masuk</h2>
+      <p class="sub" id="swDoneS">-</p></div>
+      <div class="kv"><div><span>Grup</span><b class="wr" id="swDoneGroup">-</b></div><div><span>Paket</span><b id="swDonePlan">-</b></div><div><span>Berakhir</span><b class="wr" id="swDoneExp">-</b></div><div><span>Status</span><b class="ok">Sukses</b></div></div>
+      <p class="swnote">Bot keluar otomatis saat masa sewa habis. Perpanjang kapan saja dengan sewa lagi memakai link grup yang sama.</p>
+      <button type="button" class="btn" onclick="swAgain()"><span>Sewa / perpanjang grup lain</span></button>
+    </div>
+  </section>
+
+  <!-- LOADING -->
+  <section id="screen-loading" class="screen c">
+    <div class="card skc" aria-hidden="true">
+      <div class="sk sk-img"></div><div class="sk sk-l" style="width:72%"></div><div class="sk sk-l" style="width:46%"></div>
+    </div>
+    <div><h2 id="loadT" class="h2">Mengoptimalkan</h2><p id="loadS" class="sub">Proses ini membutuhkan beberapa saat. Tetap di halaman ini.</p></div>
+    <div class="meter" id="ring" role="progressbar" aria-label="Memproses" aria-valuemin="0" aria-valuemax="100">
+      <div class="track"><i class="fill" id="ringFg"></i></div>
+      <div class="mrow"><span id="ringPct">0<small>%</small></span><span id="loadMB" class="mbline"><b id="mbNow">0.00</b> / <span id="mbTot">0.00 MB</span></span></div>
+    </div>
+  </section>
+
+  <!-- SUCCESS -->
+  <section id="screen-success" class="screen c">
+    <div class="badge"><svg class="i l" style="width:36px;height:36px;stroke-width:3"><use href="#i-check"/></svg></div>
+    <h2 class="h2">Selesai</h2>
+    <div class="code" onclick="copyCode()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')copyCode()">
+      <div id="codeText" class="code-t">XXXXXX-XXXXX-XXXXX</div>
+      <span class="tag">Ketuk untuk menyalin</span>
+    </div>
+    <div class="steps card">
+      <div class="step"><span>1</span>Salin kode di atas.</div>
+      <div class="step"><span>2</span>Buka grup WhatsApp lewat tombol di bawah.</div>
+      <div class="step"><span>3</span>Tempel dan kirim kode di grup.</div>
+    </div>
+    <button type="button" class="btn2" onclick="tutOpen('story')"><svg class="i s"><use href="#i-play"/></svg><span>Tutorial kirim kode di grup</span></button>
+    <a href="https://chat.whatsapp.com/E0x2vAzvbGV8WS1X95nNLx?s=sh&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="btn"><span>Buka grup WhatsApp</span><svg class="i go"><use href="#i-arrow"/></svg></a>
+    <button type="button" class="btn2" onclick="resetFlow()">Unggah file lain</button>
+  </section>
+
+  <!-- ERROR -->
+  <section id="screen-error" class="screen c">
+    <div class="badge err"><svg class="i l" style="width:36px;height:36px;stroke-width:3"><use href="#i-x"/></svg></div>
+    <div><h2 class="h2">Gagal memproses</h2><p id="errorDesc" class="sub">File tidak dapat diproses. Silakan unggah ulang.</p></div>
+    <button type="button" class="btn" onclick="errRetry()"><span>Coba lagi</span></button>
+  </section>
+</main>
+
+<nav class="dock" aria-label="Menu">
+  <button type="button" class="dk" data-k="story"><svg class="i"><use href="#i-image"/></svg>Story HD</button>
+  <button type="button" class="dk" data-k="am"><svg class="i"><use href="#i-layers"/></svg>Alight</button>
+  <button type="button" class="dk" data-k="photo"><svg class="i"><use href="#i-wand"/></svg>Foto Ultra</button>
+  <button type="button" class="dk" data-k="dl"><svg class="i"><use href="#i-download"/></svg>Download</button>
+  <button type="button" class="dk" data-k="sewa"><svg class="i"><use href="#i-bot"/></svg>Sewa Bot</button>
+</nav>
+
+<div class="fab">
+  <a href="https://www.whatsapp.com/channel/0029VbEVRG52ZjClD6yh8R2l" target="_blank" rel="noopener noreferrer" aria-label="Saluran info" title="Saluran info"><svg class="i"><use href="#i-bell"/></svg></a>
+  <a href="https://wa.me/6285895559738?text=Halo%20admin%2C%20saya%20butuh%20bantuan%20Story%20Clean" target="_blank" rel="noopener noreferrer" aria-label="Support" title="Support"><svg class="i"><use href="#i-help"/></svg></a>
+  <button type="button" class="dn" onclick="openDonate()" aria-label="Donate" title="Donate"><svg class="i"><use href="#i-cup"/></svg></button>
+</div>
+
+<footer class="foot">© 2026 Story Clean · Layanan pemrosesan media &amp; aktivasi digital</footer>
+
+<script>
+/* Splash */
+window.addEventListener('load', () => setTimeout(() => $('splash').classList.add('hide'), 700));
+setTimeout(() => { const s = document.getElementById('splash'); if (s) s.classList.add('hide'); }, 3500);
+/* Anti-zoom */
+['gesturestart','gesturechange','gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) e.preventDefault(); });
+
+const $ = id => document.getElementById(id);
+const fileInput = $('mediaInput'), dropZone = $('dropZone');
+const codeText = $('codeText'), errorDesc = $('errorDesc'), toast = $('toast');
+let toastTimer = null;
+
+/* Cloudflare Turnstile */
+const TURNSTILE_SITEKEY = '0x4AAAAAAF5hLkBtWv09-0hX';
+const TS = {
+  up: { sel: '#cfBox',   btn: 'btnContinue', w: null, token: '' },
+  am: { sel: '#amCfBox', btn: 'btnAmSend',   w: null, token: '' },
+  ph: { sel: '#phCfBox', btn: 'phGo',        w: null, token: '' },
+  sw: { sel: '#swCfBox', btn: 'btnSwStart',  w: null, token: '' }
+};
+/* Sewa bot: mode pembayaran (am | sewa), pesanan, ketersediaan layanan */
+let payMode = 'am', swOrder = '', swLabel = '', swPlan = '7', swAvail = true;
+let swPlans = [{ key: '7', days: 7, price: 3000, label: '7 Hari' }, { key: '30', days: 30, price: 15000, label: '1 Bulan' }];
+const SW_ORDER_LS = 'sc_sw_order', SW_PAY_LS = 'sc_sw_pay';
+let tsReady = false, tsLoading = false;
+function loadTurnstile() {
+  if (tsLoading || window.turnstile) return;
+  tsLoading = true;
+  const s = document.createElement('script');
+  s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+  s.async = true;
+  document.head.appendChild(s);
+}
+function setTs(k, token) { TS[k].token = token || ''; $(TS[k].btn).disabled = !TS[k].token || (k === 'sw' && !swAvail); }
+function initTs(k) {
+  const t = TS[k];
+  if (!tsReady || t.w !== null || !window.turnstile) return;
+  t.w = turnstile.render(t.sel, {
+    sitekey: TURNSTILE_SITEKEY, theme: 'dark', size: 'flexible',
+    callback: tok => setTs(k, tok),
+    'expired-callback': () => setTs(k, ''),
+    'error-callback': () => setTs(k, '')
+  });
+}
+function resetTs(k) {
+  setTs(k, '');
+  if (TS[k].w !== null && window.turnstile) { try { turnstile.reset(TS[k].w); } catch (e) {} }
+}
+function onTurnstileLoad() {
+  tsReady = true;
+  if ($('screen-upload').classList.contains('active')) initTs('up');
+  if ($('screen-am-email').classList.contains('active')) initTs('am');
+  if ($('screen-photo').classList.contains('active')) initTs('ph');
+  if ($('screen-sw-plan').classList.contains('active')) initTs('sw');
+}
+
+/* Navigasi */
+const TAB_OF = {
+  'screen-upload': 'story', 'screen-success': 'story',
+  'screen-photo': 'photo', 'screen-photo-result': 'photo',
+  'screen-am-email': 'am', 'screen-am-maint': 'am', 'screen-am-pay': 'am', 'screen-am-link': 'am', 'screen-am-done': 'am',
+  'screen-sw-plan': 'sewa', 'screen-sw-link': 'sewa', 'screen-sw-done': 'sewa',
+  'screen-dl': 'dl', 'screen-dl-result': 'dl'
+};
+const TAB_ENTRY = { story: 'screen-upload', am: 'screen-am-email', photo: 'screen-photo', dl: 'screen-dl', sewa: 'screen-sw-plan' };
+/* Layar QRIS dipakai bersama Alight Motion & Sewa Bot: tab-nya ikut mode pembayaran */
+const tOf = id => (id === 'screen-am-pay' && payMode === 'sewa') ? 'sewa' : (TAB_OF[id] || '');
+let curTab = 'story';
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+  const target = $(id);
+  if (target) target.classList.add('active');
+  if (tOf(id)) curTab = tOf(id);
+  document.body.classList.toggle('hasdock', id !== 'screen-intro' && id !== 'screen-loading');
+  document.body.classList.toggle('onintro', id === 'screen-intro');
+  const act = tOf(id);
+  document.querySelectorAll('.dk').forEach(b => b.classList.toggle('on', b.dataset.k === act));
+  window.scrollTo(0, 0); $('wrap').scrollTop = 0;
+  if (id !== 'screen-am-pay') payStopTimers();
+  if (id === 'screen-upload') { loadTurnstile(); initTs('up'); }
+  if (id === 'screen-am-email') { loadTurnstile(); initTs('am'); }
+  if (id === 'screen-photo') { loadTurnstile(); initTs('ph'); }
+  if (id === 'screen-sw-plan') { loadTurnstile(); initTs('sw'); swLoadPlans(); }
+  if (id === 'screen-photo-result' && window.phFit) requestAnimationFrame(window.phFit);
+}
+
+/* Popup donasi: hanya saat tekan "Mulai", atau dari tombol Donate */
+let donateNext = '';
+function startApp() { curTab = 'story'; donateNext = 'screen-upload'; $('donate').classList.add('show'); }
+function openDonate() { donateNext = ''; $('donate').classList.add('show'); }
+function pickTool(k) {
+  const cur = tOf(document.querySelector('.screen.active').id);
+  if (k === cur) return;
+  curTab = k;
+  if (k === 'sewa') { swEnter(); return; }
+  payMode = 'am';
+  /* Balik ke Alight Motion: kalau masih ada pembayaran berjalan, tampilkan QRIS yang sama (bukan layar email) */
+  let hasPay = false; try { hasPay = !!localStorage.getItem('sc_am_pay'); } catch (e) {}
+  if (k === 'am') { amEnter(hasPay); return; }
+  showScreen(TAB_ENTRY[k]);
+}
+/* ===== SAKLAR PEMELIHARAAN ALIGHT MOTION =====
+   true  = menu Alight menampilkan "Sedang pemeliharaan"
+   false = menu Alight normal */
+const AM_MAINTENANCE = false;
+/* Masuk menu Alight Motion: kalau AM_MAINTENANCE = true, tampilkan layar pemeliharaan */
+async function amEnter(hasPay) {
+  curTab = 'am'; payMode = 'am';
+  if (AM_MAINTENANCE) { showScreen('screen-am-maint'); return; }
+  if (hasPay === undefined) { try { hasPay = !!localStorage.getItem('sc_am_pay'); } catch (e) {} }
+  if (hasPay) { const ok = await amRestore(); if (!ok && curTab === 'am') showScreen(TAB_ENTRY.am); return; }
+  showScreen(TAB_ENTRY.am);
+}
+function donateGo() {
+  $('donate').classList.remove('show');
+  const next = donateNext; donateNext = '';
+  if (next) showScreen(next);
+}
+
+/* Efek klik (ripple) untuk semua tombol */
+document.addEventListener('pointerdown', e => {
+  const t = e.target.closest('.btn,.btn2,.mini,.dk,.dlrow,.dlone,.fab a,.fab button,.sx,.lnk,.seg button');
+  if (!t || t.disabled) return;
+  const r = t.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
+  const o = document.createElement('span');
+  o.className = 'rip';
+  o.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+  t.appendChild(o);
+  setTimeout(() => o.remove(), 700);
+}, { passive: true });
+
+/* Dock */
+document.querySelector('.dock').addEventListener('click', e => { const b = e.target.closest('.dk'); if (b) pickTool(b.dataset.k); });
+
+/* Status layanan */
+async function svcCheck() {
+  const p = $('svcPill'), t = $('svcTxt');
+  try {
+    const r = await fetch('/api/status', { cache: 'no-store' });
+    const d = await r.json();
+    p.className = 'pill ' + (d.ok ? 'on' : 'off');
+    t.textContent = d.ok ? 'Layanan online' : 'Layanan offline';
+  } catch (e) { p.className = 'pill off'; t.textContent = 'Server tidak terhubung'; }
+}
+svcCheck(); setInterval(svcCheck, 30000);
+
+/* Loading & error */
+let errBack = 'upload';
+function setLoading(t, s) {
+  $('loadT').textContent = t; $('loadS').textContent = s;
+  $('ring').classList.remove('prog'); $('ringFg').style.transform = '';
+  $('loadMB').classList.remove('show');
+}
+function showError(msg, back) { errorDesc.textContent = msg; errBack = back || 'upload'; showScreen('screen-error'); }
+function errRetry() { errBack === 'upload' ? resetFlow() : showScreen(errBack); }
+
+/* ===== STORY HD ===== */
+const fmtMB = b => (b / 1048576).toFixed(b < 10485760 ? 2 : 1) + ' MB';
+const FPS_SNAP = [23.976, 24, 25, 29.97, 30, 48, 50, 59.94, 60, 90, 120];
+let objUrl = '', selId = 0;
+
+function probeVideo(url) {
+  return new Promise(resolve => {
+    const v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+    const info = { w: 0, h: 0, fps: null };
+    let first = null, last = null, done = false, timer = null;
+    const finish = () => {
+      if (done) return; done = true; clearTimeout(timer);
+      if (first && last) {
+        const dt = last.mt - first.mt, df = last.pf - first.pf;
+        if (dt > 0.15 && df >= 3) {
+          const raw = df / dt;
+          const near = FPS_SNAP.reduce((a, b) => Math.abs(b - raw) < Math.abs(a - raw) ? b : a);
+          info.fps = Math.abs(near - raw) < 1.2 ? near : Math.round(raw);
+        }
+      }
+      try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {}
+      resolve(info);
+    };
+    v.onloadedmetadata = () => { info.w = v.videoWidth; info.h = v.videoHeight; };
+    v.onerror = finish;
+    if (!('requestVideoFrameCallback' in v)) { v.onloadedmetadata = () => { info.w = v.videoWidth; info.h = v.videoHeight; finish(); }; return; }
+    const tick = (now, m) => {
+      if (done) return;
+      if (!first) first = { pf: m.presentedFrames, mt: m.mediaTime };
+      last = { pf: m.presentedFrames, mt: m.mediaTime };
+      if (last.mt - first.mt >= 0.9) finish(); else v.requestVideoFrameCallback(tick);
+    };
+    v.requestVideoFrameCallback(tick);
+    v.play().catch(finish);
+    timer = setTimeout(finish, 3500);
+  });
+}
+function probeImage(url) {
+  return new Promise(resolve => {
+    const im = new Image();
+    im.onload = () => resolve({ w: im.naturalWidth, h: im.naturalHeight });
+    im.onerror = () => resolve({ w: 0, h: 0 });
+    im.src = url;
+  });
+}
+
+async function handleFileSelect() {
+  const f = fileInput.files && fileInput.files[0];
+  if (!f) return;
+  const id = ++selId;
+  if (objUrl) URL.revokeObjectURL(objUrl);
+  objUrl = URL.createObjectURL(f);
+  const isVid = f.type.startsWith('video') || /\.(mp4|mov|mkv|webm|3gp|avi|m4v)$/i.test(f.name);
+  dropZone.classList.add('has-file');
+  $('dropT').textContent = 'Ganti file';
+  $('fName').textContent = f.name;
+  $('fName').title = f.name;
+  const mb = f.size / 1048576;
+  $('fSize').innerHTML = mb.toFixed(mb < 10 ? 2 : 1) + '<small>MB</small>';
+  $('fFpsBox').style.display = isVid ? '' : 'none';
+  $('fGrid').classList.toggle('one', !isVid);
+  $('fileInfo').classList.add('show');
+  if (!isVid) return;
+  const fps = $('fFps');
+  fps.textContent = ''; fps.classList.add('sk');
+  const r = await probeVideo(objUrl);
+  if (id !== selId) return;
+  fps.classList.remove('sk');
+  fps.innerHTML = r.fps ? (+r.fps.toFixed(2)) + '<small>fps</small>' : '-';
+}
+
+function xhrUpload(url, body, headers, onProgress) {
+  return new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest();
+    x.open('POST', url);
+    Object.keys(headers).forEach(k => x.setRequestHeader(k, headers[k]));
+    x.upload.onprogress = e => { if (e.lengthComputable) onProgress(e.loaded / e.total); };
+    x.onload = () => {
+      let json = null;
+      try { json = JSON.parse(x.responseText); } catch (e) {}
+      resolve({ status: x.status, ok: x.status >= 200 && x.status < 300, json });
+    };
+    x.onerror = () => reject(new Error('network'));
+    x.onabort = () => reject(new Error('abort'));
+    x.send(body);
+  });
+}
+function setProgress(ratio, size) {
+  const p = Math.max(0, Math.min(1, ratio));
+  $('ringFg').style.transform = 'scaleX(' + p.toFixed(3) + ')';
+  const pct = Math.floor(p * 100);
+  $('ringPct').firstChild.nodeValue = pct;
+  $('ring').setAttribute('aria-valuenow', pct);
+  $('mbNow').textContent = (size * p / 1048576).toFixed(2);
+}
+function setPct(pct) {
+  const p = Math.max(0, Math.min(100, pct));
+  $('ringFg').style.transform = 'scaleX(' + (p / 100).toFixed(3) + ')';
+  $('ringPct').firstChild.nodeValue = Math.floor(p);
+  $('ring').setAttribute('aria-valuenow', Math.floor(p));
+}
+async function pollJob(job) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < 15 * 60 * 1000) {
+    await new Promise(r => setTimeout(r, 1500));
+    try {
+      const r = await fetch('/api/upload/status/' + job, { cache: 'no-store' });
+      const d = await r.json();
+      if (!r.ok) return { error: d.error };
+      if (d.status === 'processing') {
+        if (d.queued) {
+          $('ring').classList.remove('prog'); $('ringFg').style.transform = '';
+          $('loadS').textContent = 'Menunggu giliran diproses. Tetap di halaman ini.';
+        } else {
+          $('ring').classList.add('prog');
+          setPct(d.percent || 0);
+          $('loadS').textContent = 'Mohon tunggu, kami sedang menyiapkan file anda';
+        }
+      }
+      if (d.status === 'ready') { if ($('ring').classList.contains('prog')) setPct(100); return { code: d.code }; }
+      if (d.status === 'error') return { error: d.error };
+    } catch (e) {}
+  }
+  return { error: 'Proses terlalu lama. Silakan unggah ulang.' };
+}
+
+async function handleContinue() {
+  const file = fileInput.files[0];
+  if (!file) { triggerToast('Pilih file terlebih dahulu'); return; }
+  if (!TS.up.token) { triggerToast('Selesaikan verifikasi terlebih dahulu'); return; }
+  const token = TS.up.token;
+  setLoading('Mengunggah', 'Tetap di halaman ini sampai selesai.');
+  $('mbTot').textContent = fmtMB(file.size);
+  $('ring').classList.add('prog');
+  $('loadMB').classList.add('show');
+  setProgress(0, file.size);
+  showScreen('screen-loading');
+  const formData = new FormData();
+  formData.append('media', file);
+  try {
+    const res = await xhrUpload('/api/upload', formData, { 'X-Turnstile-Token': token }, ratio => setProgress(ratio, file.size));
+    resetTs('up');
+    const result = res.json || {};
+    if (!(res.ok && result.success && result.job)) {
+      showError(res.status === 403 ? 'Verifikasi gagal. Silakan ulangi dari awal.' : (result.error || 'File tidak dapat diproses. Silakan unggah ulang.'), 'upload');
+      return;
+    }
+    setLoading('Mengoptimalkan', 'Sedang memproses file anda. Mohon tunggu hingga proses selesai.');
+    const p = await pollJob(result.job);
+    if (p.code) { codeText.textContent = p.code; showScreen('screen-success'); }
+    else showError(p.error || 'File tidak dapat diproses. Silakan unggah ulang.', 'upload');
+  } catch (err) {
+    resetTs('up');
+    showError('Koneksi terputus. Periksa jaringan lalu unggah ulang.', 'upload');
+  }
+}
+
+function copyCode() {
+  const text = codeText.textContent.trim();
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => triggerToast('Kode berhasil disalin')).catch(() => fallbackCopy(text));
+  } else fallbackCopy(text);
+}
+function fallbackCopy(text) {
+  const temp = document.createElement('textarea');
+  temp.value = text; temp.style.cssText = 'position:fixed;opacity:0';
+  document.body.appendChild(temp); temp.select();
+  try { document.execCommand('copy'); triggerToast('Kode berhasil disalin'); }
+  catch (e) { triggerToast('Gagal menyalin kode'); }
+  document.body.removeChild(temp);
+}
+function triggerToast(message) {
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+function resetFlow() {
+  resetTs('up'); selId++;
+  if (objUrl) { URL.revokeObjectURL(objUrl); objUrl = ''; }
+  fileInput.value = '';
+  $('fileInfo').classList.remove('show');
+  $('dropT').textContent = 'Ketuk untuk memilih';
+  dropZone.classList.remove('has-file');
+  showScreen('screen-upload');
+}
+
+/* ===== FOTO ULTRA HD ===== */
+(() => {
+  'use strict';
+  const MAX_MB = 20;
+  let mode = 'ultra', objUrl = '', selId = 0, dims = null, swapped = false;
+  const input = $('phInput'), cmp = $('cmp');
+
+  $('phSeg').addEventListener('click', e => {
+    const b = e.target.closest('button[data-m]');
+    if (!b) return;
+    mode = b.dataset.m;
+    $('phSeg').querySelectorAll('button').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+  });
+
+  input.addEventListener('change', async () => {
+    const f = input.files && input.files[0];
+    if (!f) return;
+    const id = ++selId;
+    if (objUrl) URL.revokeObjectURL(objUrl);
+    objUrl = URL.createObjectURL(f);
+    $('phDrop').classList.add('has-file');
+    $('phDropT').textContent = 'Ganti foto';
+    $('phName').textContent = f.name; $('phName').title = f.name;
+    const mb = f.size / 1048576;
+    $('phSize').innerHTML = mb.toFixed(mb < 10 ? 2 : 1) + '<small>MB</small>';
+    $('phDim').textContent = ''; $('phDim').classList.add('sk');
+    $('phInfo').classList.add('show');
+    if (f.size > MAX_MB * 1048576) triggerToast('Foto melebihi ' + MAX_MB + ' MB');
+    const d = await probeImage(objUrl);
+    if (id !== selId) return;
+    $('phDim').classList.remove('sk');
+    $('phDim').textContent = d.w ? d.w + '×' + d.h : '-';
+  });
+
+  $('phGo').addEventListener('click', async () => {
+    const file = input.files && input.files[0];
+    if (!file) { triggerToast('Pilih foto terlebih dahulu'); return; }
+    if (file.size > MAX_MB * 1048576) { triggerToast('Maksimal ' + MAX_MB + ' MB'); return; }
+    if (!TS.ph.token) { triggerToast('Selesaikan verifikasi terlebih dahulu'); return; }
+    const token = TS.ph.token;
+
+    setLoading('Mengunggah', 'Tetap di halaman ini sampai selesai.');
+    $('mbTot').textContent = fmtMB(file.size);
+    $('ring').classList.add('prog');
+    $('loadMB').classList.add('show');
+    setProgress(0, file.size);
+    showScreen('screen-loading');
+
+    const fd = new FormData();
+    fd.append('mode', mode);
+    fd.append('media', file);
+    let uploaded = false, settled = false;
+    try {
+      const res = await xhrUpload('/api/wink', fd, { 'X-Turnstile-Token': token }, ratio => {
+        setProgress(ratio, file.size);
+        if (ratio >= 1 && !uploaded) {
+          uploaded = true;
+          setTimeout(() => { if (!settled) setLoading('Meningkatkan kualitas', 'AI sedang bekerja, biasanya 10–40 detik. Tetap di halaman ini.'); }, 450);
+        }
+      });
+      settled = true;
+      resetTs('ph');
+      const r = res.json || {};
+      if (res.ok && r.success && r.id) showResult(r);
+      else showError(r.error || 'Foto tidak dapat diproses. Silakan coba lagi.', 'screen-photo');
+    } catch (e) {
+      settled = true; resetTs('ph');
+      showError('Koneksi terputus. Periksa jaringan lalu coba lagi.', 'screen-photo');
+    }
+  });
+
+  let fitH = 0, fitW = 0;
+  function fit(force) {
+    const holder = $('cmpHolder');
+    if (!dims || !holder.clientWidth) return;
+    const aw = holder.clientWidth;
+    if (force === true || !fitH || aw !== fitW) { fitH = Math.max(280, window.innerHeight * 0.55); fitW = aw; }
+    const s = Math.min(aw / dims[0], fitH / dims[1]);
+    cmp.style.width = Math.round(dims[0] * s) + 'px';
+    cmp.style.height = Math.round(dims[1] * s) + 'px';
+  }
+  window.addEventListener('resize', () => fit());
+
+  function setPos(pct) {
+    pct = Math.max(0, Math.min(100, pct));
+    cmp.style.setProperty('--p', pct + '%');
+    cmp.setAttribute('aria-valuenow', Math.round(pct));
+  }
+  function setSide() {
+    cmp.dataset.l = swapped ? 'after' : 'before';
+    $('lbL').textContent = swapped ? 'Sesudah' : 'Sebelum';
+    $('lbR').textContent = swapped ? 'Sebelum' : 'Sesudah';
+  }
+
+  async function showResult(r) {
+    dims = null; swapped = false;
+    setSide(); setPos(50);
+    cmp.style.width = ''; cmp.style.height = '';
+    setLoading('Menyiapkan hasil', 'Memuat perbandingan sebelum dan sesudah.');
+    const b = $('cmpBefore'), a = $('cmpAfter');
+    b.src = objUrl;
+    a.src = '/api/wink/result/' + r.id + '?p=1';
+    await Promise.race([
+      Promise.all([b, a].map(im => im.decode().catch(() => {}))),
+      new Promise(res => setTimeout(res, 20000))
+    ]);
+    const src = b.naturalWidth ? b : a;
+    if (src.naturalWidth) dims = [src.naturalWidth, src.naturalHeight];
+
+    $('phResT').textContent = 'Mode ' + (r.mode === 'hd' ? 'HD' : 'Ultra') + '. Geser garis untuk membandingkan.';
+    $('phResDim').textContent = r.width ? r.width + '×' + r.height : '-';
+    const sc = r.width && r.originalWidth ? r.width / r.originalWidth : 0;
+    $('phResSub').textContent = sc ? 'Naik ' + (+sc.toFixed(1)) + '× dari ' + r.originalWidth + '×' + r.originalHeight : 'Resolusi hasil';
+    $('phResSize').innerHTML = r.size ? fmtMB(r.size).replace(' MB', '<small>MB</small>') : '-';
+    $('phDl').href = '/api/wink/result/' + r.id + '?dl=1';
+    showScreen('screen-photo-result');
+  }
+
+  let drag = false;
+  const move = x => { const b = cmp.getBoundingClientRect(); setPos((x - b.left) / b.width * 100); };
+  cmp.addEventListener('pointerdown', e => { drag = true; try { cmp.setPointerCapture(e.pointerId); } catch (_) {} move(e.clientX); });
+  cmp.addEventListener('pointermove', e => { if (drag) move(e.clientX); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => cmp.addEventListener(t, () => { drag = false; }));
+  cmp.addEventListener('keydown', e => {
+    const cur = Number(cmp.getAttribute('aria-valuenow')) || 50;
+    if (e.key === 'ArrowLeft') { setPos(cur - 5); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { setPos(cur + 5); e.preventDefault(); }
+  });
+
+  $('phAgain').addEventListener('click', () => {
+    resetTs('ph'); selId++; dims = null;
+    ['cmpBefore', 'cmpAfter'].forEach(id => $(id).removeAttribute('src'));
+    if (objUrl) { URL.revokeObjectURL(objUrl); objUrl = ''; }
+    input.value = '';
+    $('phInfo').classList.remove('show');
+    $('phDropT').textContent = 'Ketuk untuk memilih foto';
+    $('phDrop').classList.remove('has-file');
+    showScreen('screen-photo');
+  });
+  window.phFit = () => fit(true);
+})();
+
+/* ===== DOWNLOADER ===== */
+const DL_PLAT = [
+  ['YouTube', /(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$/, 'youtube'],
+  ['TikTok', /(^|\.)tiktok\.com$/],
+  ['X / Twitter', /(^|\.)(x\.com|twitter\.com)$/],
+  ['Instagram', /(^|\.)(instagram\.com|instagr\.am)$/],
+  ['Facebook', /(^|\.)(facebook\.com|fb\.watch|fb\.com|fb\.me)$/],
+  ['Threads', /(^|\.)threads\.(net|com)$/],
+  ['Spotify', /(^|\.)spotify\.(com|link)$/],
+  ['SoundCloud', /(^|\.)soundcloud\.com$/],
+  ['Pinterest', /(^|\.)(pinterest\.[a-z.]+|pin\.it)$/],
+  ['CapCut', /(^|\.)capcut\.com$/],
+  ['MediaFire', /(^|\.)mediafire\.com$/],
+  ['Douyin', /(^|\.)(douyin\.com|iesdouyin\.com)$/],
+  ['RedNote', /(^|\.)(xiaohongshu\.com|xhslink\.com)$/],
+  ['SnackVideo', /(^|\.)(snackvideo\.com|sck\.io)$/],
+  ['Terabox', /(^|\.)(terabox\.com|teraboxapp\.com|1024terabox\.com|terabox\.app|1024tera\.com)$/],
+  ['Sfile', /(^|\.)sfile\.(mobi|co)$/],
+  ['Pixiv', /(^|\.)pixiv\.net$/],
+  ['Apple Music', /(^|\.)music\.apple\.com$/]
+];
+const DL_BRAND = {
+  'YouTube': ['#FF0033', 'Y'], 'TikTok': ['#25F4EE', 'T', '#000'], 'X / Twitter': ['#F5F5F5', 'X', '#000'], 'Instagram': ['#E1306C', 'I'],
+  'Facebook': ['#1877F2', 'f'], 'Threads': ['#8C8C8C', '@'], 'Spotify': ['#1DB954', 'S', '#000'], 'SoundCloud': ['#FF5500', 'S'],
+  'Pinterest': ['#E60023', 'P'], 'CapCut': ['#BDBDBD', 'C', '#000'], 'MediaFire': ['#1E88E5', 'M'], 'Douyin': ['#25F4EE', 'D', '#000'],
+  'RedNote': ['#FF2442', 'R'], 'SnackVideo': ['#FFB300', 'S', '#000'], 'Terabox': ['#2F6BFF', 'T'], 'Sfile': ['#8C8C8C', 'S'],
+  'Pixiv': ['#0096FA', 'P'], 'Apple Music': ['#FA243C', 'A']
+};
+function dlBdg(el, name) {
+  const b = DL_BRAND[name];
+  if (!b) { el.innerHTML = '<svg class="i s"><use href="#i-link"/></svg>'; el.style.background = ''; el.style.color = ''; return; }
+  el.textContent = b[1]; el.style.background = b[0]; el.style.color = b[2] || '#fff';
+}
+let dlFmt = 'mp4', dlQual = '720';
+function dlParse(raw) {
+  const m = /https?:\/\/[^\s]+/i.exec(raw || '');
+  if (!m) return null;
+  try {
+    const u = new URL(m[0].replace(/[)\].,;!?'"]+$/, ''));
+    if (!/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) return null;
+    return { href: u.href, host: u.hostname.toLowerCase() };
+  } catch (e) { return null; }
+}
+function dlDetect(host) { const p = DL_PLAT.find(x => x[1].test(host)); return p ? { name: p[0], yt: p[2] === 'youtube' } : { name: '', yt: false }; }
+function dlChk() {
+  const raw = $('dlUrl').value.trim(), st = $('dlChip');
+  const u = dlParse(raw);
+  $('dlBox').classList.toggle('ok', !!u);
+  $('dlGo').disabled = !u;
+  let yt = false, name = '';
+  if (!raw) { st.className = 'dlstat'; $('dlChipT').textContent = 'Menunggu link…'; $('dlChipS').textContent = 'Mendukung 18 platform dan link umum'; dlBdg($('dlBdg'), ''); }
+  else if (!u) { st.className = 'dlstat bad'; $('dlChipT').textContent = 'Link belum lengkap'; $('dlChipS').textContent = 'Awali dengan https://'; dlBdg($('dlBdg'), ''); }
+  else {
+    const d = dlDetect(u.host); yt = d.yt; name = d.name;
+    st.className = 'dlstat ok';
+    $('dlChipT').textContent = d.name ? d.name + ' terdeteksi' : 'Link terdeteksi';
+    $('dlChipS').textContent = d.name ? 'Siap diambil. Ketuk Ambil media.' : 'Platform tidak dikenal, dicoba otomatis.';
+    dlBdg($('dlBdg'), d.name);
+  }
+  const chips = [...document.querySelectorAll('#dlPlat .pch')];
+  const hit = chips.find(c => c.dataset.n === name);
+  chips.forEach(c => c.classList.toggle('on', hit ? c === hit : (!!name && c.dataset.n === '*')));
+  $('dlOpt').classList.toggle('show', yt);
+  $('dlQ').classList.toggle('show', yt && dlFmt === 'mp4');
+}
+async function dlPaste() {
+  try {
+    const t = await navigator.clipboard.readText();
+    if (!t) { triggerToast('Clipboard kosong'); return; }
+    $('dlUrl').value = t.trim(); dlChk();
+  } catch (e) { triggerToast('Tekan lama di kolom untuk menempel'); }
+}
+function dlClear() { $('dlUrl').value = ''; dlChk(); }
+$('dlFmt').addEventListener('click', e => {
+  const b = e.target.closest('button[data-f]'); if (!b) return;
+  dlFmt = b.dataset.f;
+  $('dlFmt').querySelectorAll('button').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+  dlChk();
+});
+$('dlQ').addEventListener('click', e => {
+  const b = e.target.closest('button[data-q]'); if (!b) return;
+  dlQual = b.dataset.q;
+  $('dlQ').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+});
+
+const dlEl = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; };
+const DL_ICON = '<svg class="i s"><use href="#i-download"/></svg>';
+function dlRender(d) {
+  const pn = d.platform && d.platform.name ? d.platform.name : 'Selesai';
+  $('dlResPlat').textContent = pn; dlBdg($('dlBadge'), pn);
+  $('dlResSub').textContent = 'Siap diunduh · link berlaku ' + Math.round((d.ttl || 900) / 60) + ' menit';
+  $('dlTitle').textContent = d.title || 'Media siap diunduh';
+  $('dlAuthor').textContent = d.author || '';
+
+  const href = it => '/api/dl/get/' + d.sid + '/' + it.i;
+  const heads = { video: 'Video', audio: 'Audio', file: 'File' };
+  const titles = { video: 'Unduh video', audio: 'Unduh audio', file: 'Unduh file' };
+  const icons = { video: 'i-play', audio: 'i-music', file: 'i-file' };
+  const svg = (id, cls) => '<svg class="i ' + (cls || 's') + '"><use href="#' + id + '"/></svg>';
+  const cnt = t => d.items.filter(x => x.type === t).length;
+
+  const meta = $('dlMeta'); meta.textContent = '';
+  [d.duration, cnt('video') ? cnt('video') + ' kualitas video' : '', cnt('audio') ? 'Audio' : '', cnt('image') ? cnt('image') + ' foto' : '']
+    .filter(Boolean).forEach(t => meta.appendChild(dlEl('em', '', t)));
+
+  // Preview: video / audio pertama (varian kualitas lain hanya beda ukuran)
+  const prev = $('dlPrev'); prev.textContent = '';
+  const pv = d.items.find(x => x.type === 'video'), pa = d.items.find(x => x.type === 'audio');
+  const pm = pv || (!cnt('image') ? pa : null);
+  if (pm) {
+    const m = document.createElement(pm.type === 'video' ? 'video' : 'audio');
+    m.controls = true; m.setAttribute('playsinline', ''); m.setAttribute('controlslist', 'nodownload');
+    if (pm.type === 'video' && d.thumbnail) m.poster = d.thumbnail;
+    m.preload = pm.type === 'video' && d.thumbnail ? 'none' : 'metadata';
+    m.src = href(pm) + '?inline=1';
+    m.onerror = () => { m.remove(); prev.appendChild(dlEl('small', '', 'Preview tidak tersedia untuk file ini, tapi tombol unduh tetap bisa dipakai.')); };
+    prev.appendChild(m);
+  }
+  const th = $('dlThumb');
+  th.onerror = () => { th.hidden = true; };
+  if (d.thumbnail && !pv) { th.src = d.thumbnail; th.hidden = false; } else { th.removeAttribute('src'); th.hidden = true; }
+
+  let n = 0;
+  const put = el => { el.style.setProperty('--n', n++); list.appendChild(el); };
+  const row = (href_, title, q, sub, pri, iconId) => {
+    const a = dlEl('a', 'dlrow' + (pri ? ' pri' : '')); a.href = href_; a.setAttribute('download', '');
+    a.insertAdjacentHTML('beforeend', '<i class="ri">' + svg(iconId) + '</i>');
+    const rt = dlEl('div', 'rt'), b = dlEl('b', '', title);
+    if (q) b.appendChild(dlEl('em', '', q));
+    rt.appendChild(b); if (sub) rt.appendChild(dlEl('small', '', sub));
+    a.appendChild(rt); a.insertAdjacentHTML('beforeend', svg('i-download', 'rg'));
+    return a;
+  };
+
+  const list = $('dlList'); list.textContent = '';
+  ['video', 'audio', 'file'].forEach(type => {
+    const its = d.items.filter(x => x.type === type);
+    if (!its.length) return;
+    put(dlEl('div', 'dlh', heads[type] + (its.length > 1 ? ' · ' + its.length + ' pilihan' : '')));
+    its.forEach((it, i) => {
+      const sub = [it.ext ? it.ext.toUpperCase() : '', it.size ? fmtMB(it.size) : ''].filter(Boolean).join(' · ');
+      put(row(href(it), titles[type], it.label, sub, i === 0 && type !== 'file', icons[type]));
+    });
+  });
+
+  // Foto: unduh satu per satu atau semua sekaligus (ZIP)
+  const imgs = d.items.filter(x => x.type === 'image');
+  if (imgs.length) {
+    put(dlEl('div', 'dlh', 'Foto · ' + imgs.length));
+    if (d.zip) put(row('/api/dl/zip/' + d.sid, 'Download semua', '', imgs.length + ' foto · ZIP', true, 'i-layers'));
+    const grid = dlEl('div', 'dlimgs');
+    imgs.forEach((it, i) => {
+      const cell = dlEl('div', 'dlcell');
+      const v = dlEl('a', 'dlimg'); v.href = href(it) + '?inline=1'; v.target = '_blank'; v.rel = 'noopener';
+      const im = dlEl('img'); im.loading = 'lazy'; im.alt = 'Foto ' + (i + 1); im.src = href(it) + '?inline=1';
+      v.appendChild(im); v.appendChild(dlEl('em', '', String(i + 1)));
+      const dl = dlEl('a', 'dlone'); dl.href = href(it); dl.setAttribute('download', '');
+      dl.appendChild(dlEl('span', '', 'Unduh')); dl.insertAdjacentHTML('beforeend', svg('i-download'));
+      cell.appendChild(v); cell.appendChild(dl); grid.appendChild(cell);
+    });
+    put(grid);
+  }
+}
+(() => {
+  const box = $('dlPlat');
+  [['YouTube', 'YouTube'], ['TikTok', 'TikTok'], ['X / Twitter', 'X'], ['Instagram', 'Instagram'], ['Facebook', 'Facebook'], ['Spotify', 'Spotify'], ['*', '+ lainnya']].forEach(([n, label]) => {
+    const c = dlEl('span', 'pch'); c.dataset.n = n;
+    if (DL_BRAND[n]) { const dot = dlEl('i'); dot.style.setProperty('--c', DL_BRAND[n][0]); c.appendChild(dot); }
+    c.appendChild(document.createTextNode(label)); box.appendChild(c);
+  });
+})();
+async function dlSubmit() {
+  const u = dlParse($('dlUrl').value);
+  if (!u) { triggerToast('Tempel link yang valid dulu'); return; }
+  setLoading('Mengambil media', 'Mengenali platform dan mencari tautan unduhan. Tetap di halaman ini.');
+  showScreen('screen-loading');
+  try {
+    const r = await fetch('/api/dl', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: u.href, format: dlFmt, quality: dlQual })
+    });
+    let d = {}; try { d = await r.json(); } catch (e) {}
+    if (r.ok && d.success && d.items && d.items.length) { dlRender(d); showScreen('screen-dl-result'); }
+    else showError(d.error || 'Media tidak dapat diambil. Coba lagi.', 'screen-dl');
+  } catch (e) {
+    showError('Koneksi terputus. Periksa jaringan lalu coba lagi.', 'screen-dl');
+  }
+}
+function dlAgain() { $('dlPrev').textContent = ''; dlClear(); showScreen('screen-dl'); }
+
+/* ===== ALIGHT MOTION PREMIUM (bayar QRIS -> magic link -> verifikasi) ===== */
+let amEmail = '', amTicket = '', amPrice = 1000;
+let payId = '', payExp = 0, payPoll = 0, payTick = 0;
+let payBusy = false, payDone = false, payChecking = false, payPending = false, qrShown = false;
+
+/* Simpan sesi bayar di browser: refresh halaman TIDAK membuat QRIS baru, kembali ke QRIS yang sama sampai dibatalkan/selesai */
+const AM_KEY_LS = 'sc_am_pay';
+const payKey = () => payMode === 'sewa' ? SW_PAY_LS : AM_KEY_LS;
+function amSave() { try { if (amEmail && amTicket && payId) localStorage.setItem(payKey(), JSON.stringify({ email: amEmail, ticket: amTicket, pid: payId, order: swOrder, label: swLabel })); } catch (e) {} }
+function amForget() { try { localStorage.removeItem(payKey()); } catch (e) {} }
+/* Layar tujuan kalau pembayaran batal / habis / gagal */
+const payEntry = () => payMode === 'sewa' ? 'screen-sw-plan' : 'screen-am-email';
+const AM_OFFER_T = $('payOfferT').textContent, AM_OFFER_SUB = $('payOfferSub').textContent;
+/* Teks layar tawaran bayar menyesuaikan mode */
+function payCopy() {
+  const sw = payMode === 'sewa';
+  $('payOfferT').textContent = sw ? 'Sewa Bot SW HD' : AM_OFFER_T;
+  $('payOfferSub').textContent = sw ? 'Bayar sekali lewat QRIS. Setelah lunas, tinggal tempel link grup WhatsApp dan bot masuk otomatis.' : AM_OFFER_SUB;
+  $('payPaket').textContent = sw ? 'Sewa Bot · ' + swLabel : 'Alight Motion Premium';
+  $('payChipOffer').textContent = sw ? 'Sewa Bot SW HD · ' + swLabel : amEmail;
+}
+const rupiah = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+const amPost = (url, body, headers) => fetch(url, {
+  method: 'POST',
+  headers: Object.assign({ 'Content-Type': 'application/json' }, headers || {}),
+  body: JSON.stringify(body)
+});
+const amBase = () => ({ email: amEmail, ticket: amTicket, pid: payId });
+
+function amEmailChk() { $('amEmailBox').classList.toggle('ok', /^\S+@\S+\.\S+$/.test($('amEmail').value.trim())); }
+function amLinkErr(msg) {
+  const e = $('amLinkErr');
+  e.textContent = msg || '';
+  e.hidden = !msg;
+  $('amLinkBox').classList.toggle('bad', !!msg);
+}
+function amLinkChk() { amLinkErr(''); $('amLinkBox').classList.toggle('ok', /^https:\/\/\S+/i.test($('amLink').value.trim())); }
+async function amPaste() {
+  try {
+    const t = await navigator.clipboard.readText();
+    if (!t) { triggerToast('Clipboard kosong'); return; }
+    $('amLink').value = t.trim(); amLinkChk();
+  } catch (e) { triggerToast('Tekan lama di kolom untuk menempel'); }
+}
+function amClear() { $('amLink').value = ''; amLinkChk(); }
+
+function paySec(name) {
+  ['Offer', 'Qr', 'Ok'].forEach(n => $('paySec' + n).classList.toggle('show', n === name));
+}
+function payStopTimers() { clearInterval(payPoll); clearInterval(payTick); payPoll = payTick = 0; }
+
+/* Langkah 1: cek email. Magic link BELUM dikirim; pembayaran ditawarkan dulu. */
+async function amStart() {
+  const email = $('amEmail').value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) { triggerToast('Email tidak valid'); return; }
+  if (!TS.am.token) { triggerToast('Selesaikan verifikasi terlebih dahulu'); return; }
+  const tok = TS.am.token;
+  setLoading('Memeriksa layanan', 'Tunggu sebentar. Tetap di halaman ini.');
+  showScreen('screen-loading');
+  try {
+    const r = await amPost('/api/am/start', { email }, { 'X-Turnstile-Token': tok });
+    resetTs('am');
+    const d = await r.json();
+    if (r.ok && d.success) {
+      amEmail = email.toLowerCase(); amTicket = d.ticket; amPrice = d.price || 1000; payId = ''; payDone = false;
+      payMode = 'am'; payCopy();
+      $('amChip').textContent = amEmail;
+      $('payPrice').textContent = rupiah(amPrice);
+      /* Email ini SUDAH dibayar tapi belum diproses: lewati pembayaran */
+      if (d.paid && d.pid) {
+        payId = d.pid; amSave();
+        if (d.sent) { amClear(); showScreen('screen-am-link'); triggerToast('Email ini sudah dibayar, tidak perlu bayar lagi'); }
+        else { showScreen('screen-am-pay'); payPaid(true); }
+        return;
+      }
+      $('btnPayGoT').textContent = 'Lanjut bayar ' + rupiah(amPrice);
+      $('btnPayGo').disabled = false;
+      paySec('Offer');
+      showScreen('screen-am-pay');
+    } else {
+      showError(d.full ? 'Server Alight Motion sedang penuh. Coba lagi nanti, kamu belum perlu membayar.'
+        : r.status === 403 ? 'Verifikasi gagal. Silakan ulangi.' : (d.error || 'Gagal memproses. Silakan coba lagi.'), 'screen-am-email');
+    }
+  } catch (e) {
+    resetTs('am');
+    showError('Koneksi terputus. Periksa jaringan lalu coba lagi.', 'screen-am-email');
+  }
+}
+
+/* Batal sebelum membuat QRIS: balik ke email */
+function payBack() { amEmail = ''; amTicket = ''; payId = ''; showScreen(payEntry()); }
+
+/* ----- Tampilan QRIS ----- */
+function qrLoading(on, text, spin) {
+  const img = $('qrImg');
+  if (on) { img.hidden = true; img.removeAttribute('src'); }
+  $('qrSk').style.display = on ? '' : 'none';
+  $('qrLoad').hidden = !on;
+  $('qrLoad').querySelector('.spin').style.display = spin === false ? 'none' : '';
+  if (text) $('qrLoad').querySelector('span').textContent = text;
+}
+function qrFail() {
+  qrLoading(true, 'Gambar QRIS gagal dimuat', false);
+  $('payWait').textContent = 'Gambar QRIS gagal dimuat. Batalkan lalu coba lagi.';
+  $('btnPayCancel').disabled = false;
+}
+/* Cadangan: kalau server hanya punya teks QRIS, gambarnya digambar di browser */
+let qrLibP = null;
+function loadQrLib() {
+  if (window.qrcode) return Promise.resolve();
+  return qrLibP || (qrLibP = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+    s.onload = res; s.onerror = () => { qrLibP = null; rej(new Error('lib')); };
+    document.head.appendChild(s);
+  }));
+}
+function showQr(d) {
+  const img = $('qrImg');
+  let retried = false;
+  img.onload = () => { img.hidden = false; qrLoading(false); };
+  img.onerror = () => {
+    if (!retried && d.qr === 'url') { retried = true; setTimeout(() => { img.src = d.qrUrl; }, 1200); return; }
+    qrFail();
+  };
+  img.referrerPolicy = 'no-referrer';
+  /* QRIS tampil langsung dari link gambar hasil /deposit (tanpa lewat server) */
+  if (d.qr === 'url') { img.src = d.qrUrl; return; }
+  loadQrLib().then(() => {
+    const q = window.qrcode(0, 'M');
+    q.addData(d.qris); q.make();
+    img.src = q.createDataURL(8, 4);
+  }).catch(qrFail);
+}
+
+/* Langkah 2: buat QRIS. Server membalas langsung; QRIS dibuat di latar belakang dan dipantau lewat status. */
+async function payCreate() {
+  if (payBusy) return;
+  payBusy = true; $('btnPayGo').disabled = true;
+  payId = ''; payDone = false; payPending = false; qrShown = false; payChecking = false;
+
+  $('payAmt').textContent = rupiah(amPrice);
+  $('payLeft').textContent = '--:--';
+  $('payWait').textContent = 'Membuat QRIS, mohon tunggu…';
+  $('btnPayChk').disabled = true; $('btnPayCancel').disabled = false;
+  qrLoading(true, 'Membuat QRIS…');
+  paySec('Qr');
+
+  try {
+    const r = await amPost('/api/pay/create', { email: amEmail, ticket: amTicket });
+    const d = await r.json().catch(() => ({}));
+    if (!(r.ok && d.success)) {
+      paySec('Offer'); $('btnPayGo').disabled = false;
+      if (d.full) { showError(d.error, payEntry()); return; }
+      if (r.status === 403) { showError(d.error || 'Sesi habis.', payEntry()); return; }
+      triggerToast(d.error || 'Pembayaran sedang tidak tersedia'); return;
+    }
+    payId = d.pid; payExp = d.expiresAt; amSave();
+    payStopTimers();
+    payPoll = setInterval(() => payCheck(false), 1500); /* selama QRIS dibuat; jadi 10 dtk setelah QRIS muncul */
+    payApply(d, false); /* server sudah menunggu QRIS, biasanya langsung tampil */
+  } catch (e) {
+    paySec('Offer'); $('btnPayGo').disabled = false;
+    triggerToast('Koneksi terputus. Coba lagi');
+  } finally { payBusy = false; }
+}
+
+function payCountdown() {
+  const upd = () => {
+    const left = Math.max(0, payExp - Date.now());
+    const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
+    $('payLeft').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    if (left <= 0) { payStopTimers(); payFinal(); }
+  };
+  upd();
+  clearInterval(payTick);
+  payTick = setInterval(upd, 1000);
+}
+/* Waktu habis: cek terakhir ke server dulu (siapa tahu baru saja dibayar) */
+async function payFinal() {
+  if (payDone || !payId) return;
+  $('payWait').textContent = 'Mengecek pembayaran terakhir…';
+  $('btnPayChk').disabled = true; $('btnPayCancel').disabled = true;
+  try {
+    const r = await amPost('/api/pay/status', Object.assign(amBase(), { manual: true }));
+    const d = await r.json().catch(() => ({}));
+    if (d.status === 'paid') { payPaid(); return; }
+  } catch (e) {}
+  payExpired();
+}
+function payExpired() {
+  if (payDone) return;
+  amForget();
+  payStopTimers();
+  payId = '';
+  showError('Waktu pembayaran habis. Kalau kamu sudah transfer, hubungi support. Kalau belum, ulangi dari awal.', payEntry());
+}
+function payFailed(msg) {
+  amForget();
+  payStopTimers();
+  payId = ''; payPending = false; qrShown = false;
+  paySec('Offer'); $('btnPayGo').disabled = false;
+  triggerToast(msg || 'Pembayaran sedang tidak tersedia. Coba lagi nanti');
+}
+
+/* Terapkan status dari server ke tampilan */
+function payApply(d, manual) {
+  switch (d.status) {
+    case 'paid': payPaid(); return;
+    case 'failed': payFailed(d.error); return;
+    case 'expired': case 'cancelled': payExpired(); return;
+    case 'creating': $('payWait').textContent = d.attempt > 1 ? 'Membuat QRIS (percobaan ke-' + d.attempt + ')…' : 'Membuat QRIS, mohon tunggu…'; return;
+    case 'pending':
+      if (d.expiresAt) payExp = d.expiresAt;
+      if (!payPending) {
+        payPending = true; payCountdown();
+        clearInterval(payPoll);
+        payPoll = setInterval(() => payCheck(false), 10000); /* auto cek status tiap 10 detik */
+      }
+      if (!qrShown && d.qr) { qrShown = true; showQr(d); }
+      if (qrShown) { $('btnPayChk').disabled = false; $('payWait').textContent = 'Menunggu pembayaran… (dicek otomatis tiap 10 detik)'; }
+      if (manual) triggerToast(d.chkErr ? 'Server pembayaran sedang lambat membalas. Dicek ulang otomatis, tunggu sebentar' : 'Pembayaran belum terdeteksi. Tunggu beberapa detik lalu cek lagi');
+  }
+}
+
+/* Membaca status dari server (cepat). manual = tombol "Saya sudah bayar": server cek ke Starindopay sekarang. */
+async function payCheck(manual) {
+  if (payChecking || payDone || !payId) return;
+  payChecking = true;
+  const pid = payId;
+  if (manual) { $('btnPayChk').disabled = true; $('payWait').textContent = 'Mengecek pembayaran… (bisa sampai 30 detik, jangan ditutup)'; }
+  try {
+    const r = await amPost('/api/pay/status', Object.assign(amBase(), manual ? { manual: true } : {}));
+    const d = await r.json().catch(() => ({}));
+    if (pid !== payId || payDone) return; // sudah dibatalkan / berpindah layar
+    if (!r.ok || !d.success) {
+      if (r.status === 403) { amForget(); payStopTimers(); showError(d.error || 'Sesi habis.', payEntry()); return; }
+      if (manual) triggerToast(d.error || 'Gagal mengecek. Coba lagi');
+      return;
+    }
+    payApply(d, manual);
+  } catch (e) {
+    if (manual) triggerToast('Koneksi terputus. Coba lagi');
+  } finally {
+    payChecking = false;
+    if (!payDone && payId && payPending && qrShown) {
+      $('btnPayChk').disabled = false;
+      $('payWait').textContent = 'Menunggu pembayaran… (dicek otomatis tiap 10 detik)';
+    }
+  }
+}
+
+/* Batalkan tagihan (server membalas langsung) */
+async function payCancel() {
+  if (payDone) return;
+  $('btnPayCancel').disabled = true; $('btnPayChk').disabled = true;
+  payStopTimers();
+  const body = amBase();
+  amForget();
+  payId = ''; payPending = false; qrShown = false;
+  try {
+    const r = await amPost('/api/pay/cancel', body);
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok && /sudah diterima/i.test(d.error || '')) { payId = body.pid; payPaid(); return; }
+  } catch (e) {}
+  amEmail = ''; amTicket = '';
+  triggerToast('Pembayaran dibatalkan');
+  showScreen(payEntry());
+}
+
+/* Lunas: animasi centang, lalu kirim magic link */
+function payPaid(already) {
+  if (payDone) return;
+  payDone = true;
+  payStopTimers();
+  const sw = payMode === 'sewa';
+  $('payOkT').textContent = already ? (sw ? 'Pesanan ini sudah dibayar' : 'Email ini sudah dibayar') : 'Pembayaran diterima';
+  $('payOkS').textContent = sw ? 'Menyiapkan kolom link grup…' : already ? 'Tidak perlu bayar lagi. Mengirim magic link…' : 'Mengirim magic link ke emailmu…';
+  $('payOkBar').style.display = ''; $('btnPayRetry').style.display = 'none';
+  const ring = document.querySelector('#paySecOk .okring');
+  ring.style.animation = 'none'; void ring.offsetWidth; ring.style.animation = '';
+  paySec('Ok');
+  setTimeout(sw ? swAfterPaid : paySend, 1400); // beri waktu animasi centang
+}
+async function paySend() {
+  $('btnPayRetry').style.display = 'none';
+  $('payOkBar').style.display = '';
+  $('payOkS').textContent = 'Mengirim magic link ke emailmu…';
+  try {
+    const r = await amPost('/api/am/send', amBase());
+    const d = await r.json();
+    if (r.ok && d.success) { amClear(); showScreen('screen-am-link'); return; }
+    if (r.status === 403) { showError(d.error || 'Sesi habis. Hubungi support jika sudah membayar.', 'screen-am-email'); return; }
+    $('payOkT').textContent = 'Pembayaran diterima';
+    $('payOkS').textContent = d.error || 'Gagal mengirim magic link. Pembayaranmu aman, coba kirim ulang.';
+  } catch (e) {
+    $('payOkS').textContent = 'Koneksi terputus. Pembayaranmu aman, coba kirim ulang.';
+  }
+  $('payOkBar').style.display = 'none';
+  $('btnPayRetry').style.display = '';
+}
+
+/* Kirim ulang magic link dari layar tempel link (tanpa bayar lagi, maks 3x) */
+async function amResend() {
+  const b = $('btnResend'); b.disabled = true;
+  try {
+    const r = await amPost('/api/am/send', amBase());
+    const d = await r.json();
+    if (r.ok && d.success) { amClear(); triggerToast('Magic link dikirim ulang. Pakai email terbaru'); }
+    else triggerToast(d.error || 'Gagal mengirim ulang');
+  } catch (e) { triggerToast('Koneksi terputus. Coba lagi'); }
+  setTimeout(() => { b.disabled = false; }, 8000);
+}
+
+/* Langkah 3: verifikasi magic link. Link salah = tempel lagi, TIDAK perlu bayar ulang. */
+async function amVerif() {
+  const link = $('amLink').value.trim();
+  if (!/^https:\/\//i.test(link)) { amLinkErr('Tempel URL verifikasi yang valid (diawali https://).'); return; }
+  amLinkErr('');
+  setLoading('Memverifikasi', 'Tunggu sebentar. Tetap di halaman ini.');
+  showScreen('screen-loading');
+  try {
+    const r = await amPost('/api/am/verif', Object.assign(amBase(), { link }));
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.success) {
+      amForget();
+      $('amDoneEmail').textContent = amEmail;
+      showScreen('screen-am-done');
+      return;
+    }
+    // Sesi / pembayaran bermasalah: mulai lagi
+    if (d.pay || r.status === 403) { showError(d.error || 'Sesi habis. Hubungi support jika sudah membayar.', 'screen-am-email'); return; }
+    // Link salah / gagal: kembali ke layar tempel link dengan pesan, link lama dikosongkan
+    $('amLink').value = '';
+    $('amLinkBox').classList.remove('ok');
+    showScreen('screen-am-link');
+    amLinkErr(d.error || 'Verifikasi gagal. Periksa link lalu coba lagi.');
+    $('amLink').focus();
+  } catch (e) {
+    showScreen('screen-am-link');
+    amLinkErr('Koneksi terputus. Periksa jaringan lalu tempel link lagi.');
+  }
+}
+/* Tutorial video.
+   Isi 'video' dengan salah satu:
+   - file video di folder public/ (mis. public/tutorial-story-hd.mp4 -> '/tutorial-story-hd.mp4')
+   - link YouTube (mis. 'https://youtu.be/xxxxxxxxxxx'), otomatis di-embed */
+const TUTORIALS = {
+  sewa: {
+    video: '/tutorial-sewa-bot.mp4',
+    title: 'Cara sewa bot SW HD',
+    sub: 'Tonton videonya, lalu ikuti langkah singkat di bawah.',
+    steps: ['Pilih paket (7 hari atau 1 bulan), lalu bayar lewat QRIS.', 'Buka grup WhatsApp kamu, salin link undangan grup, lalu tempel di kolom Link grup dan tekan Masukkan bot.', 'Setelah bot masuk, kirim video atau foto sebagai dokumen di grup, atau kirim kode dari web ke grup.']
+  },
+  magic: {
+    video: '/tutorial-magic-link.mp4',
+    title: 'Cara dapat magic link',
+    sub: 'Tonton videonya, lalu tempel link dari email ke halaman verifikasi.',
+    steps: ['Buka email dari Alight Motion (cek Inbox dan juga Spam).', 'Salin URL verifikasi dari tombol atau link di email itu. URL harus lengkap.', 'Kembali ke sini, tempel di kolom Magic link, lalu tekan Verifikasi sekarang.']
+  },
+  story: {
+    video: '/tutorial-story-hd.mp4',
+    title: 'Cara pakai Story HD',
+    sub: 'Tonton videonya, lalu ikuti langkah singkat di bawah.',
+    steps: ['Pilih video atau foto, lalu tekan Lanjutkan dan tunggu prosesnya selesai.', 'Salin kode yang muncul, lalu buka grup WhatsApp lewat tombol yang tersedia.', 'Tempel dan kirim kode di grup. Hasil HD akan dikirim bot di grup.']
+  }
+};
+function tutYt(u) { const m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/.exec(u); return m ? m[1] : null; }
+function tutOpen(kind) {
+  const t = TUTORIALS[kind] || TUTORIALS.magic;
+  $('tutTitle').textContent = t.title;
+  $('tutSub').textContent = t.sub;
+  $('tutSteps').innerHTML = t.steps.map(x => '<li>' + x + '</li>').join('');
+  const box = $('tutBox'); box.innerHTML = ''; box.hidden = false; $('tutErr').hidden = true;
+  const yt = tutYt(t.video);
+  let el;
+  if (yt) {
+    el = document.createElement('iframe');
+    el.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?rel=0&playsinline=1';
+    el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    el.allowFullscreen = true;
+  } else {
+    el = document.createElement('video');
+    el.controls = true; el.playsInline = true; el.preload = 'metadata';
+    el.setAttribute('playsinline', '');
+    el.onerror = () => { box.hidden = true; $('tutErr').hidden = false; };
+    el.src = t.video;
+  }
+  box.appendChild(el);
+  $('tut').classList.add('show');
+}
+function tutClose() {
+  $('tut').classList.remove('show');
+  const v = $('tutBox').querySelector('video'); if (v) v.pause();
+  setTimeout(() => { $('tutBox').innerHTML = ''; }, 260); /* hentikan video / iframe */
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('tut').classList.contains('show')) tutClose(); });
+
+/* Pulihkan sesi bayar setelah halaman di-refresh (mode 'am' atau 'sewa') */
+async function amRestore(mode) {
+  mode = mode === 'sewa' ? 'sewa' : 'am';
+  let sv = null;
+  try { sv = JSON.parse(localStorage.getItem(mode === 'sewa' ? SW_PAY_LS : AM_KEY_LS) || 'null'); } catch (e) {}
+  if (!sv || !sv.email || !sv.ticket || !sv.pid) return false;
+  const prev = payMode;
+  payMode = mode;
+  try {
+    const r = await amPost('/api/pay/status', { email: sv.email, ticket: sv.ticket, pid: sv.pid });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 403 || (r.ok && !d.success)) { amForget(); payMode = prev; return false; }
+    if (!r.ok) { payMode = prev; return false; } /* gangguan sementara: simpan dulu */
+    if (d.status === 'failed' || d.status === 'expired' || d.status === 'cancelled') { amForget(); payMode = prev; return false; }
+    amEmail = sv.email; amTicket = sv.ticket; payId = sv.pid; amPrice = d.amount || amPrice; payDone = false;
+    swOrder = sv.order || ''; swLabel = sv.label || '';
+    payPending = false; qrShown = false; payChecking = false;
+    payCopy(); $('amChip').textContent = amEmail;
+    $('payPrice').textContent = rupiah(amPrice); $('payAmt').textContent = rupiah(amPrice);
+    curTab = mode;
+    $('donate').classList.remove('show');
+    if (mode === 'am' && d.status === 'paid' && d.sent) { showScreen('screen-am-link'); triggerToast('Pembayaran sudah diterima. Tempel link dari email'); return true; }
+    showScreen('screen-am-pay');
+    if (d.status === 'paid') { payPaid(); return true; }
+    paySec('Qr');
+    $('payLeft').textContent = '--:--';
+    $('btnPayChk').disabled = true; $('btnPayCancel').disabled = false;
+    qrLoading(true, 'Memuat QRIS…');
+    payExp = d.expiresAt;
+    payStopTimers();
+    payPoll = setInterval(() => payCheck(false), 1500);
+    payApply(d, false);
+    return true;
+  } catch (e) { payMode = prev; return false; /* jaringan putus: biarkan tersimpan */ }
+}
+
+/* ===== SEWA BOT ===== */
+async function swLoadPlans() {
+  try {
+    const r = await fetch('/api/sewa/plans', { cache: 'no-store' });
+    const d = await r.json();
+    if (d && Array.isArray(d.plans) && d.plans.length) { swPlans = d.plans; if (!swPlans.some(p => p.key === swPlan)) swPlan = swPlans[0].key; }
+    swAvail = !!(d && d.open && d.online);
+    const st = $('swState');
+    st.hidden = swAvail;
+    st.textContent = !d.open ? 'Sewa bot sedang ditutup. Coba lagi nanti.' : 'Bot sewa sedang offline. Coba lagi nanti, kamu belum perlu membayar.';
+  } catch (e) { /* pakai tampilan bawaan */ }
+  swRenderPlans();
+  setTs('sw', TS.sw.token);
+}
+function swRenderPlans() {
+  const box = $('swPlans'); box.innerHTML = '';
+  swPlans.forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = p.key === swPlan ? 'on' : '';
+    b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', p.key === swPlan ? 'true' : 'false');
+    const t = document.createElement('b'); t.textContent = p.label;
+    const s = document.createElement('span'); s.textContent = rupiah(p.price);
+    b.append(t, s);
+    b.onclick = () => { swPlan = p.key; swRenderPlans(); };
+    box.appendChild(b);
+  });
+  const cur = swPlans.find(p => p.key === swPlan) || swPlans[0];
+  $('swDays').textContent = cur.days + ' hari';
+  $('swTotal').textContent = rupiah(cur.price);
+}
+function swLinkErr(msg) {
+  const e = $('swLinkErr');
+  e.textContent = msg || ''; e.hidden = !msg;
+  $('swLinkBox').classList.toggle('bad', !!msg);
+}
+function swLinkChk() { swLinkErr(''); $('swLinkBox').classList.toggle('ok', /chat\.whatsapp\.com\/\S{16,}/i.test($('swLink').value.trim())); }
+async function swPaste() {
+  try {
+    const t = await navigator.clipboard.readText();
+    if (!t) { triggerToast('Clipboard kosong'); return; }
+    $('swLink').value = t.trim(); swLinkChk();
+  } catch (e) { triggerToast('Tekan lama di kolom untuk menempel'); }
+}
+function swClear() { $('swLink').value = ''; swLinkChk(); }
+
+/* Langkah 1: buat pesanan, langsung tampilkan QRIS */
+async function swStart() {
+  if (!TS.sw.token) { triggerToast('Selesaikan verifikasi terlebih dahulu'); return; }
+  const tok = TS.sw.token;
+  setLoading('Menyiapkan pesanan', 'Tunggu sebentar. Tetap di halaman ini.');
+  showScreen('screen-loading');
+  try {
+    const r = await amPost('/api/sewa/start', { plan: swPlan }, { 'X-Turnstile-Token': tok });
+    resetTs('sw');
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.success) {
+      payMode = 'sewa';
+      swOrder = d.orderId; swLabel = d.label || '';
+      amEmail = d.email; amTicket = d.ticket; amPrice = d.price; payId = ''; payDone = false;
+      payCopy();
+      $('btnPayGoT').textContent = 'Lanjut bayar ' + rupiah(amPrice);
+      $('btnPayGo').disabled = false;
+      paySec('Offer');
+      showScreen('screen-am-pay');
+      payCreate(); /* langsung buat QRIS; kalau gagal, tombol Lanjut bayar muncul lagi */
+    } else {
+      showError(r.status === 403 ? 'Verifikasi gagal. Silakan ulangi.' : (d.error || 'Gagal memproses. Silakan coba lagi.'), 'screen-sw-plan');
+    }
+  } catch (e) {
+    resetTs('sw');
+    showError('Koneksi terputus. Periksa jaringan lalu coba lagi.', 'screen-sw-plan');
+  }
+}
+
+/* Lunas: simpan nomor pesanan (aman kalau halaman ditutup), lanjut ke kolom link grup */
+function swAfterPaid() {
+  try { if (swOrder) localStorage.setItem(SW_ORDER_LS, swOrder); } catch (e) {}
+  amForget(); payStopTimers();
+  swShowLink();
+}
+function swShowLink() {
+  $('swChip').textContent = 'Sewa Bot SW HD' + (swLabel ? ' · ' + swLabel : '');
+  $('swLink').value = ''; swLinkErr(''); $('swLinkBox').classList.remove('ok');
+  showScreen('screen-sw-link');
+}
+
+/* Langkah 2: tempel link grup, bot masuk otomatis */
+async function swJoin() {
+  const link = $('swLink').value.trim();
+  if (!/chat\.whatsapp\.com\/\S{16,}/i.test(link)) { swLinkErr('Tempel link undangan grup yang valid. Contoh: https://chat.whatsapp.com/AbCdEf...'); return; }
+  swLinkErr('');
+  setLoading('Bot sedang masuk ke grup', 'Membaca ID grup. Bisa sampai 30 detik, jangan ditutup.');
+  showScreen('screen-loading');
+  try {
+    const r = await amPost('/api/sewa/join', { orderId: swOrder, link });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.success) {
+      try { localStorage.removeItem(SW_ORDER_LS); } catch (e) {}
+      $('swDoneT').textContent = d.extended ? 'Masa sewa diperpanjang' : 'Bot berhasil masuk';
+      $('swDoneS').textContent = d.extended
+        ? 'Masa sewa grup ini sudah ditambah. Grup mendapat pemberitahuan dari bot.'
+        : 'Bot sudah masuk ke grup dan statusnya aktif. Kirim video atau foto lewat dokumen di grup, atau kirim kode dari web ke grup.';
+      $('swDoneGroup').textContent = d.name || '-';
+      $('swDonePlan').textContent = d.label || '-';
+      $('swDoneExp').textContent = d.expiresText || '-';
+      showScreen('screen-sw-done');
+      return;
+    }
+    if (d.gone || r.status === 404) {
+      try { localStorage.removeItem(SW_ORDER_LS); } catch (e) {}
+      showError(d.error || 'Pesanan tidak ditemukan. Hubungi support jika sudah membayar.', 'screen-sw-plan');
+      return;
+    }
+    showScreen('screen-sw-link');
+    swLinkErr(d.error || 'Bot gagal masuk grup. Periksa link lalu coba lagi.');
+  } catch (e) {
+    showScreen('screen-sw-link');
+    swLinkErr('Koneksi terputus. Periksa jaringan lalu tekan Masukkan bot lagi.');
+  }
+}
+function swAgain() { swOrder = ''; swLabel = ''; amEmail = ''; amTicket = ''; payId = ''; showScreen('screen-sw-plan'); }
+
+/* Masuk menu Sewa Bot: lanjutkan pesanan yang sudah lunas, atau pembayaran yang masih berjalan, atau mulai baru */
+async function swEnter(quiet) {
+  payMode = 'sewa';
+  let id = ''; try { id = localStorage.getItem(SW_ORDER_LS) || ''; } catch (e) {}
+  if (id) {
+    try {
+      const r = await amPost('/api/sewa/order', { orderId: id });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 404) { try { localStorage.removeItem(SW_ORDER_LS); } catch (e) {} }
+      else if (r.ok && d.paid) {
+        swOrder = id; swLabel = d.label || ''; curTab = 'sewa';
+        $('donate').classList.remove('show');
+        swShowLink();
+        if (!quiet) triggerToast('Pembayaran sudah diterima. Masukkan link grup');
+        return true;
+      }
+    } catch (e) {}
+  }
+  if (await amRestore('sewa')) return true;
+  if (quiet) { payMode = 'am'; return false; }
+  payMode = 'sewa'; curTab = 'sewa';
+  showScreen('screen-sw-plan');
+  return true;
+}
+
+function amReset() {
+  payMode = 'am';
+  amForget();
+  payStopTimers();
+  $('amEmail').value = ''; $('amLink').value = '';
+  $('amEmailBox').classList.remove('ok'); $('amLinkBox').classList.remove('ok');
+  amLinkErr('');
+  amEmail = ''; amTicket = ''; payId = ''; payDone = false;
+  showScreen('screen-am-email');
+}
+amRestore().then(ok => { if (!ok) { try { if (localStorage.getItem(SW_ORDER_LS) || localStorage.getItem(SW_PAY_LS)) swEnter(true); } catch (e) {} } });
+</script>
+</body>
+</html>
